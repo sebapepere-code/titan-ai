@@ -3,2269 +3,1275 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZENITH — Luxury Yacht</title>
+  <title>TITAN AI — El Futuro Vive Contigo</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --black: #050810;
-      --graphite: #0d1117;
-      --titanium: #1a1f2e;
-      --cyan: #00c8ff;
-      --cyan-soft: #0099cc;
-      --white-cold: #e8f0ff;
-      --chrome: rgba(255,255,255,0.08);
-      --text-primary: rgba(255,255,255,0.95);
-      --text-secondary: rgba(255,255,255,0.55);
-      --text-body: rgba(255,255,255,0.75);
-      --line-tech: 1px solid rgba(0,200,255,0.3);
-      --line-subtle: 1px solid rgba(0,200,255,0.15);
-      --font-display: 'Orbitron', sans-serif;
-      --font-body: 'Barlow', sans-serif;
+      --white: #FFFFFF;
+      --off-white: #F5F5F7;
+      --light-gray: #E8E8ED;
+      --mid-gray: #8E8E93;
+      --text-secondary: #6E6E73;
+      --dark: #1D1D1F;
+      --black: #000000;
+      --accent-blue: #007AFF;
+      --accent-blue-soft: rgba(0, 122, 255, 0.15);
+
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+
+      --section-padding-x: 80px;
+      --navbar-h: 70px;
+
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+      --ease-out-cubic: cubic-bezier(0.33, 1, 0.68, 1);
+      --duration-entrance: 1000ms;
     }
 
-    *, *::before, *::after {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    body {
-      background: var(--black);
-      color: var(--text-primary);
-      font-family: var(--font-body);
-      overflow-x: hidden;
-    }
-
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body { font-family: var(--font-body); background: var(--off-white); color: var(--dark); overflow: hidden; }
     a { text-decoration: none; color: inherit; }
     img { display: block; max-width: 100%; }
 
-    /* ========== NAVBAR ========== */
+    .snap-container {
+      height: 100vh;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+    .snap-container::-webkit-scrollbar { display: none; }
+
+    .section {
+      width: 100%;
+      height: 100vh;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .icon { width: 24px; height: 24px; display: inline-block; vertical-align: middle; flex-shrink: 0; }
+    .icon--lg { width: 28px; height: 28px; }
+    .icon--sm { width: 18px; height: 18px; }
+
+    /* ============================================
+       ANIMATION UTILITIES
+       ============================================ */
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity var(--duration-entrance) var(--ease-out-expo), transform var(--duration-entrance) var(--ease-out-expo);
+    }
+    .animate-on-scroll.fade-left { transform: translateX(-50px); }
+    .animate-on-scroll.fade-right { transform: translateX(50px); }
+    .animate-on-scroll.scale-in { transform: scale(0.9); }
+    .animate-on-scroll.is-visible { opacity: 1; transform: translate(0, 0) scale(1); }
+
+    .stagger-1 { transition-delay: 0.1s; }
+    .stagger-2 { transition-delay: 0.25s; }
+    .stagger-3 { transition-delay: 0.4s; }
+    .stagger-4 { transition-delay: 0.55s; }
+    .stagger-5 { transition-delay: 0.7s; }
+    .stagger-6 { transition-delay: 0.85s; }
+
+    /* ============================================
+       NAVBAR
+       ============================================ */
     .navbar {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 100;
+      top: 0; left: 0; width: 100%;
+      height: var(--navbar-h);
+      z-index: 1000;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 60px;
-      height: 72px;
-      background: rgba(5, 8, 16, 0.25);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(0, 200, 255, 0.06);
-      transition: background 0.4s ease;
+      padding: 0 var(--section-padding-x);
+      transition: background 0.4s var(--ease-out-cubic), backdrop-filter 0.4s var(--ease-out-cubic), border-color 0.4s var(--ease-out-cubic);
+      border-bottom: 1px solid transparent;
     }
-
-    .navbar.scrolled {
-      background: rgba(5, 8, 16, 0.85);
-      border-bottom-color: rgba(0, 200, 255, 0.12);
+    .navbar--scrolled {
+      background: rgba(245, 245, 247, 0.82);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom-color: rgba(0, 0, 0, 0.06);
     }
-
-    .navbar-logo {
+    .navbar__logo {
       font-family: var(--font-display);
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 0.25em;
-      color: var(--white-cold);
+      font-size: 1.05rem; font-weight: 800;
+      letter-spacing: 0.18em; color: var(--dark);
+      text-transform: uppercase;
     }
-
-    .navbar-links {
-      display: flex;
-      align-items: center;
-      gap: 36px;
-      list-style: none;
-    }
-
-    .navbar-links a {
-      font-family: var(--font-display);
-      font-size: 10px;
-      font-weight: 400;
-      letter-spacing: 0.15em;
-      color: var(--text-secondary);
+    .navbar__links { display: flex; align-items: center; gap: 36px; }
+    .navbar__link {
+      font-family: var(--font-body);
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.14em; color: var(--mid-gray);
       text-transform: uppercase;
       transition: color 0.3s ease;
       position: relative;
     }
+    .navbar__link:hover, .navbar__link.active { color: var(--dark); }
+    .navbar__link.active::after {
+      content: ''; position: absolute;
+      bottom: -4px; left: 0; width: 100%; height: 1.5px;
+      background: var(--accent-blue); border-radius: 1px;
+    }
+    .navbar__link--cta {
+      border: 1.5px solid var(--dark);
+      border-radius: 100px; padding: 8px 22px; color: var(--dark);
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    .navbar__link--cta:hover { background: var(--dark); color: var(--white); }
+    .navbar__link--cta.active::after { display: none; }
 
-    .navbar-links a::after {
-      content: '';
+    /* ============================================
+       SECTION 1 — HERO (video fullscreen de fondo)
+       ============================================ */
+    .section-hero {
+      background: var(--off-white);
+    }
+
+    .hero__video {
       position: absolute;
-      bottom: -4px;
-      left: 0;
-      width: 0;
-      height: 1px;
-      background: var(--cyan);
-      transition: width 0.3s ease;
-    }
-
-    .navbar-links a:hover {
-      color: var(--cyan);
-    }
-
-    .navbar-links a:hover::after {
-      width: 100%;
-    }
-
-    .navbar-cta {
-      font-family: var(--font-display);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      color: var(--cyan);
-      text-transform: uppercase;
-      padding: 10px 24px;
-      border: 1px solid rgba(0, 200, 255, 0.5);
-      background: transparent;
-      cursor: pointer;
-      transition: background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-    }
-
-    .navbar-cta:hover {
-      background: rgba(0, 200, 255, 0.08);
-      border-color: var(--cyan);
-      box-shadow: 0 0 20px rgba(0, 200, 255, 0.12);
-    }
-
-    /* ========== SECTION 1 — HERO ========== */
-    #hero {
-      position: relative;
-      width: 100%;
-      min-height: 100vh;
-      min-height: 100dvh;
-      background: var(--black);
-    }
-
-    #hero-video {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
       object-fit: cover;
       z-index: 1;
     }
 
-    .hero-overlay {
+    .hero__overlay {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
       z-index: 2;
+      display: flex;
+      align-items: center;
+      padding-left: var(--section-padding-x);
+      padding-top: var(--navbar-h);
       background: linear-gradient(
         to right,
-        rgba(5, 8, 16, 0.82) 0%,
-        rgba(5, 8, 16, 0.65) 30%,
-        rgba(5, 8, 16, 0.3) 55%,
-        transparent 80%
+        rgba(245, 245, 247, 0.92) 0%,
+        rgba(245, 245, 247, 0.75) 35%,
+        rgba(245, 245, 247, 0.15) 55%,
+        transparent 70%
       );
-      pointer-events: none;
     }
 
-    .hero-overlay-bottom {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 160px;
-      z-index: 2;
-      background: linear-gradient(to top, var(--black) 0%, transparent 100%);
-      pointer-events: none;
-    }
-
-    #hero-content {
-      position: relative;
-      z-index: 10;
-      min-height: 100vh;
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding-left: clamp(40px, 5vw, 80px);
-      padding-top: clamp(40px, 6vh, 72px);
-      padding-bottom: clamp(24px, 3vh, 40px);
-      max-width: 680px;
-    }
-
-    .section-number {
-      font-family: var(--font-display);
-      font-size: 11px;
-      font-weight: 400;
-      letter-spacing: 0.35em;
-      color: rgba(255, 255, 255, 0.15);
-      margin-bottom: 32px;
-      display: block;
-    }
-
-    @keyframes heroRevealUp {
-      from {
-        opacity: 0;
-        transform: translateY(32px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .hero-reveal {
+    .hero__content {
+      max-width: 520px;
       opacity: 0;
       transform: translateY(32px);
+      transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo);
     }
 
-    #hero-content.visible .hero-reveal {
-      animation: heroRevealUp 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-      animation-delay: var(--delay);
+    .hero__content.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    .hero-headline {
+    .hero__accent-line {
+      width: 40px; height: 3px;
+      background: var(--accent-blue);
+      border-radius: 2px;
+      margin-bottom: 28px;
+      opacity: 0; transform: scaleX(0); transform-origin: left;
+      transition: opacity 0.6s ease, transform 0.6s var(--ease-out-expo);
+      transition-delay: 0.15s;
+    }
+    .hero__content.is-revealed .hero__accent-line { opacity: 1; transform: scaleX(1); }
+
+    .hero__headline {
       font-family: var(--font-display);
-      font-size: clamp(44px, 5vw, 76px);
-      font-weight: 900;
-      line-height: 1.06;
-      letter-spacing: -0.02em;
-      color: var(--white-cold);
-    }
-
-    .cyan { color: var(--cyan); }
-
-    .hero-description {
-      font-family: var(--font-body);
-      font-size: 15px;
-      font-weight: 300;
-      line-height: 1.8;
-      color: var(--text-body);
-      max-width: 440px;
-      margin-top: clamp(14px, 2.5vh, 28px);
-    }
-
-    .hero-tagline {
-      font-family: var(--font-body);
-      font-size: 14px;
-      font-weight: 400;
-      color: var(--text-secondary);
-      margin-top: 10px;
-      font-style: italic;
-    }
-
-    .hero-buttons {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-top: clamp(16px, 3vh, 36px);
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-display);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
+      font-size: clamp(3rem, 4.5vw, 5rem);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
       color: var(--black);
-      background: var(--cyan);
-      border: none;
-      padding: 16px 34px;
-      cursor: pointer;
-      transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+      margin-bottom: 24px;
     }
 
-    .btn-primary:hover {
-      background: #33d4ff;
-      box-shadow: 0 0 30px rgba(0, 200, 255, 0.3), 0 0 60px rgba(0, 200, 255, 0.1);
-      transform: translateY(-1px);
-    }
-
-    .btn-outline {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-display);
-      font-size: 11px;
-      font-weight: 400;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.8);
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 16px 34px;
-      cursor: pointer;
-      transition: border-color 0.3s ease, background 0.3s ease, color 0.3s ease;
-    }
-
-    .btn-outline:hover {
-      border-color: rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--white-cold);
-    }
-
-    .hero-stats {
-      display: flex;
-      margin-top: clamp(20px, 4vh, 56px);
-    }
-
-    .stat-item {
-      padding: 0 28px;
-      border-left: 1px solid rgba(0, 200, 255, 0.15);
-    }
-
-    .stat-item:first-child {
-      padding-left: 0;
-      border-left: none;
-    }
-
-    .stat-icon {
-      color: var(--cyan);
-      width: 22px;
-      height: 22px;
-    }
-
-    .stat-icon svg {
-      width: 100%;
-      height: 100%;
-    }
-
-    .stat-title {
-      font-family: var(--font-display);
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      color: var(--cyan);
-      text-transform: uppercase;
-      margin-top: 14px;
-      line-height: 1.5;
-    }
-
-    .stat-desc {
-      font-family: var(--font-body);
-      font-size: 12px;
-      font-weight: 300;
-      color: var(--text-secondary);
-      line-height: 1.55;
-      margin-top: 8px;
-      max-width: 130px;
-    }
-
-    /* ========== SECTION 2 — BENEFITS ========== */
-    #benefits {
-      position: relative;
-      display: flex;
-      min-height: 100vh;
-      background: var(--black);
-    }
-
-    .benefits-content {
-      width: 42%;
-      padding: 100px 56px 80px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      position: relative;
-      z-index: 2;
-    }
-
-    .benefits-title {
-      font-family: var(--font-display);
-      font-size: clamp(22px, 2.2vw, 30px);
-      font-weight: 700;
-      color: var(--white-cold);
-      line-height: 1.3;
-      margin-bottom: 44px;
-      margin-top: 16px;
-    }
-
-    .benefits-list {
-      display: flex;
-      flex-direction: column;
-    }
-
-    @keyframes benefitRevealLeft {
-      from {
-        opacity: 0;
-        transform: translateX(-24px);
-      }
-      to {
-        opacity: 1;
-        transform: translateX(0);
-      }
-    }
-
-    .benefit-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 18px;
-      padding: 22px 0;
-      border-bottom: 1px solid rgba(0, 200, 255, 0.12);
-      opacity: 0;
-      transform: translateX(-24px);
-    }
-
-    .benefit-item:last-child {
-      border-bottom: none;
-    }
-
-    .benefit-item.visible {
-      animation: benefitRevealLeft 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-      animation-delay: var(--delay, 0s);
-    }
-
-    .benefit-icon {
-      flex-shrink: 0;
-      width: 24px;
-      height: 24px;
-      color: var(--cyan);
-      margin-top: 1px;
-    }
-
-    .benefit-icon svg {
-      width: 100%;
-      height: 100%;
-    }
-
-    .benefit-text h3 {
-      font-family: var(--font-display);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      color: var(--cyan);
-      text-transform: uppercase;
-    }
-
-    .benefit-text p {
-      font-family: var(--font-body);
-      font-size: 13px;
-      font-weight: 300;
-      color: var(--text-secondary);
-      line-height: 1.65;
-      margin-top: 7px;
-    }
-
-    .benefits-image {
-      width: 58%;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .benefits-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .hero__subheadline { margin-bottom: 36px; }
+    .hero__subheadline span {
       display: block;
+      font-family: var(--font-body);
+      font-size: 1.15rem; font-weight: 400;
+      color: var(--mid-gray);
+      line-height: 2; letter-spacing: 0.01em;
+      opacity: 0; transform: translateY(12px);
+      transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
     }
+    .hero__content.is-revealed .hero__subheadline span:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0.25s; }
+    .hero__content.is-revealed .hero__subheadline span:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.4s; }
+    .hero__content.is-revealed .hero__subheadline span:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.55s; }
 
-    .benefits-image::before {
-      content: '';
+    .hero__buttons {
+      display: flex; align-items: center; gap: 16px;
+      opacity: 0; transform: translateY(12px);
+      transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+      transition-delay: 0.6s;
+    }
+    .hero__content.is-revealed .hero__buttons { opacity: 1; transform: translateY(0); }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      font-family: var(--font-body);
+      font-size: 0.85rem; font-weight: 600; letter-spacing: 0.04em;
+      padding: 15px 34px; border-radius: 10px; border: none; cursor: pointer;
+      transition: transform 0.3s var(--ease-out-quart), box-shadow 0.3s var(--ease-out-quart), background 0.3s ease, color 0.3s ease;
+    }
+    .btn--primary { background: var(--black); color: var(--white); }
+    .btn--primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.18); }
+    .btn--primary:active { transform: translateY(0); box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+    .btn--ghost { background: transparent; color: var(--dark); border: 1.5px solid rgba(29,29,31,0.25); }
+    .btn--ghost:hover { background: var(--dark); color: var(--white); border-color: var(--dark); transform: translateY(-2px); }
+    .btn--ghost:active { transform: translateY(0); }
+
+    /* HERO STATS */
+    .hero__stats {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 160px;
-      height: 100%;
-      background: linear-gradient(to right, var(--black) 0%, transparent 100%);
-      z-index: 2;
-      pointer-events: none;
+      bottom: 44px; left: var(--section-padding-x);
+      z-index: 3;
+      display: flex; align-items: center; gap: 40px;
+    }
+    .hero__stat {
+      display: flex; align-items: center; gap: 10px;
+      opacity: 0; transform: translateY(16px);
+      transition: opacity 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo);
+    }
+    .hero__stat.is-visible { opacity: 1; transform: translateY(0); }
+    .hero__stat .icon { color: var(--accent-blue); }
+    .hero__stat span {
+      font-family: var(--font-body);
+      font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.12em; color: var(--mid-gray);
+      text-transform: uppercase;
     }
 
-    .benefits-image::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 140px;
-      background: linear-gradient(to top, var(--black) 0%, transparent 100%);
-      z-index: 2;
-      pointer-events: none;
+    /* ============================================
+       SECTION 2 — CAPACIDADES
+       ============================================ */
+    .section-capabilities {
+      background: var(--white);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: var(--navbar-h) var(--section-padding-x) 40px;
+    }
+    .cap__header { text-align: center; margin-bottom: 40px; }
+    .cap__label {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.22em; color: var(--accent-blue);
+      text-transform: uppercase; margin-bottom: 14px;
+    }
+    .cap__headline {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 2.8vw, 2.6rem);
+      font-weight: 700; color: var(--dark);
+      letter-spacing: -0.02em; line-height: 1.15;
     }
 
-    .benefits-image-top {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100px;
-      background: linear-gradient(to bottom, var(--black) 0%, transparent 100%);
-      z-index: 2;
-      pointer-events: none;
-    }
-
-    /* ========== SECTION 3 — ENGINEERING ========== */
-    #engineering {
+    .cap__layout {
       position: relative;
-      min-height: 100vh;
-      background: var(--black);
-      padding: 100px 0 80px;
+      max-width: 1200px; width: 100%;
+      height: clamp(500px, 65vh, 680px);
+    }
+
+    .cap__card {
+      position: absolute;
+      background: var(--white);
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 16px;
+      padding: 22px 26px;
+      max-width: 280px; width: 280px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.03);
+      transition: transform 0.35s var(--ease-out-quart), box-shadow 0.35s var(--ease-out-quart), border-color 0.35s ease;
+      z-index: 2;
+    }
+    .cap__card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.07);
+      border-color: rgba(0,122,255,0.15);
+    }
+    .cap__card-icon { color: var(--accent-blue); margin-bottom: 12px; }
+    .cap__card-title {
+      font-family: var(--font-display);
+      font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.06em; color: var(--dark);
+      margin-bottom: 6px; text-transform: uppercase;
+    }
+    .cap__card-desc {
+      font-family: var(--font-body);
+      font-size: 0.82rem; font-weight: 400;
+      color: var(--mid-gray); line-height: 1.55;
+    }
+
+    .cap__robot {
+      position: absolute; z-index: 2;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cap__robot img {
+      height: clamp(380px, 60vh, 540px);
+      max-width: 420px;
+      object-fit: contain;
+      transform: scale(1.92);
+      transform-origin: center center;
+    }
+
+    .cap__lines {
+      position: absolute; top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none; z-index: 1;
+    }
+    .cap__lines path {
+      fill: none; stroke: var(--light-gray); stroke-width: 1;
+      stroke-dasharray: var(--line-length, 600);
+      stroke-dashoffset: var(--line-length, 600);
+      transition: stroke-dashoffset 1.4s var(--ease-out-expo);
+    }
+    .cap__lines path.is-drawn { stroke-dashoffset: 0; }
+    .cap__lines circle {
+      fill: var(--accent-blue); opacity: 0;
+      transition: opacity 0.5s ease 1.2s;
+    }
+    .cap__lines circle.is-drawn { opacity: 1; }
+
+    /* ============================================
+       SECTION 3 — VIDA CON TITAN
+       ============================================ */
+    .section-vida {
+      background: var(--off-white);
       display: flex;
       flex-direction: column;
-      align-items: center;
+      padding: var(--navbar-h) var(--section-padding-x) 40px;
     }
-
-    .eng-header {
+    .vida__header {
       text-align: center;
-      margin-bottom: 48px;
-      padding: 0 40px;
+      margin-bottom: 28px;
     }
-
-    .eng-title {
+    .vida__label {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-blue);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .vida__headline {
       font-family: var(--font-display);
-      font-size: clamp(26px, 2.8vw, 38px);
+      font-size: clamp(1.8rem, 2.8vw, 2.6rem);
       font-weight: 700;
-      color: var(--white-cold);
-      margin-top: 20px;
+      color: var(--dark);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
     }
-
-    .eng-container {
+    .vida__grid {
       display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 0;
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: 1fr 1fr;
+      gap: 8px;
+      flex: 1;
+      min-height: 0;
       width: 100%;
       max-width: 1280px;
       margin: 0 auto;
-      padding: 0 40px;
     }
-
-    .eng-labels-left,
-    .eng-labels-right {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-around;
-      height: 100%;
-      gap: 24px;
-      padding: 20px 0;
+    .vida__cell { min-height: 0; }
+    .vida__cell:nth-child(1) { grid-column: 1 / 3; }
+    .vida__cell:nth-child(2) { grid-column: 3 / 5; }
+    .vida__cell:nth-child(3) { grid-column: 5 / 7; }
+    .vida__cell:nth-child(4) { grid-column: 1 / 4; }
+    .vida__cell:nth-child(5) { grid-column: 4 / 7; }
+    .vida__cell {
       position: relative;
-      z-index: 2;
-    }
-
-    .eng-label {
-      display: flex;
-      align-items: center;
-      gap: 0;
-      opacity: 0;
-    }
-
-    .eng-label-left {
-      justify-content: flex-end;
-      text-align: right;
-      transform: translateX(-20px);
-      position: relative;
-      left: 16px;
-    }
-
-    .eng-label-right {
-      justify-content: flex-start;
-      text-align: left;
-      transform: translateX(20px);
-      position: relative;
-      left: -16px;
-    }
-
-    @keyframes engRevealLeft {
-      from { opacity: 0; transform: translateX(-20px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-
-    @keyframes engRevealRight {
-      from { opacity: 0; transform: translateX(20px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-
-    .eng-label-left.visible {
-      animation: engRevealLeft 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-      animation-delay: var(--delay, 0s);
-    }
-
-    .eng-label-right.visible {
-      animation: engRevealRight 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-      animation-delay: var(--delay, 0s);
-    }
-
-    .eng-label-text h3 {
-      font-family: var(--font-display);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      color: var(--cyan);
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .eng-label-text p {
-      font-family: var(--font-body);
-      font-size: 12px;
-      font-weight: 300;
-      color: var(--text-secondary);
-      line-height: 1.5;
-      margin-top: 4px;
-      max-width: 220px;
-    }
-
-    .eng-label-left .eng-label-text p {
-      margin-left: auto;
-    }
-
-    .eng-line {
-      display: block;
-      width: 48px;
-      height: 1px;
-      background: rgba(0, 200, 255, 0.4);
-      flex-shrink: 0;
-      position: relative;
-      z-index: 5;
-    }
-
-    .eng-dot {
-      display: block;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--cyan);
-      flex-shrink: 0;
-      box-shadow: 0 0 8px rgba(0, 200, 255, 0.4);
-      position: relative;
-      z-index: 5;
-    }
-
-    .eng-label-left .eng-line { margin-left: 16px; }
-    .eng-label-left .eng-dot  { margin-left: -3px; }
-    .eng-label-right .eng-line { margin-right: 16px; }
-    .eng-label-right .eng-dot  { margin-right: -3px; }
-
-    .eng-image {
-      padding: 0;
-      position: relative;
-      z-index: 1;
-    }
-
-    .eng-image img {
-      width: 100%;
-      max-width: 480px;
-      height: auto;
-      object-fit: contain;
-      display: block;
-    }
-
-    /* ========== SECTION 4 — CTA ========== */
-    #cta {
-      position: relative;
-      min-height: 100vh;
       overflow: hidden;
-      display: flex;
-      align-items: center;
+      border-radius: 12px;
     }
-
-    .cta-bg {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+    .vida__cell img {
+      width: 100%; height: 100%;
       object-fit: cover;
-      object-position: center 25%;
-      z-index: 1;
+      display: block;
+      transition: transform 0.6s var(--ease-out-quart);
+    }
+    .vida__cell:hover img { transform: scale(1.04); }
+    .vida__cell::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.08) 40%, transparent 60%);
+      pointer-events: none;
+    }
+    .vida__cell-text {
+      position: absolute;
+      bottom: 20px; left: 20px; right: 20px;
+      z-index: 2;
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 500;
+      line-height: 1.4;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.3);
     }
 
-    .cta-overlay {
+    /* ============================================
+       SECTION 4 — CONVERSIÓN
+       ============================================ */
+    .section-conversion {
+      background: var(--off-white);
+      position: relative;
+      overflow: hidden;
+    }
+    .conv__bg {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 2;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+    }
+    .conv__bg img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center center;
+    }
+    .conv__overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 1;
       background: linear-gradient(
         to right,
-        rgba(5, 8, 16, 0.9) 0%,
-        rgba(5, 8, 16, 0.75) 35%,
-        rgba(5, 8, 16, 0.4) 55%,
-        rgba(5, 8, 16, 0.15) 80%,
-        transparent 100%
+        rgba(245, 245, 247, 0.95) 0%,
+        rgba(245, 245, 247, 0.85) 30%,
+        rgba(245, 245, 247, 0.4) 55%,
+        transparent 75%
       );
       pointer-events: none;
     }
-
-    .cta-content {
+    .conv__content {
       position: relative;
-      z-index: 10;
-      max-width: 560px;
-      padding: 120px 80px;
-    }
-
-    .cta-headline {
-      font-family: var(--font-display);
-      font-size: clamp(32px, 3.5vw, 52px);
-      font-weight: 900;
-      line-height: 1.1;
-      color: var(--white-cold);
-      margin-top: 20px;
-    }
-
-    .cta-subtitle {
-      font-family: var(--font-body);
-      font-size: 15px;
-      font-weight: 300;
-      line-height: 1.7;
-      color: var(--text-body);
-      margin-top: 20px;
-    }
-
-    .price-cards {
+      z-index: 2;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-top: 32px;
-    }
-
-    .price-card {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 24px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(0, 200, 255, 0.18);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      transition: border-color 0.3s ease, background 0.3s ease;
-      cursor: pointer;
-    }
-
-    .price-card:hover {
-      background: rgba(255, 255, 255, 0.07);
-      border-color: rgba(0, 200, 255, 0.35);
-    }
-
-    .price-label {
-      display: block;
-      font-family: var(--font-display);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      color: var(--cyan);
-      text-transform: uppercase;
-    }
-
-    .price-sublabel {
-      display: block;
-      font-family: var(--font-body);
-      font-size: 12px;
-      font-weight: 300;
-      color: var(--text-secondary);
-      margin-top: 4px;
-    }
-
-    .price-value {
-      font-family: var(--font-body);
-      font-size: 17px;
-      font-weight: 500;
-      color: var(--white-cold);
-      letter-spacing: 0.02em;
-    }
-
-    .cta-scarcity {
-      font-family: var(--font-body);
-      font-size: 12px;
-      font-weight: 300;
-      color: var(--text-secondary);
-      margin-top: 20px;
-    }
-
-    .cta-form {
-      display: flex;
-      gap: 12px;
-      margin-top: 28px;
-    }
-
-    .cta-form input,
-    .cta-form select {
-      flex: 1;
-      padding: 14px 16px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: var(--white-cold);
-      font-family: var(--font-body);
-      font-size: 13px;
-      font-weight: 300;
-      outline: none;
-      transition: border-color 0.3s ease;
-    }
-
-    .cta-form input:focus,
-    .cta-form select:focus {
-      border-color: rgba(0, 200, 255, 0.4);
-    }
-
-    .cta-form input::placeholder {
-      color: var(--text-secondary);
-    }
-
-    .cta-form select {
-      appearance: none;
-      -webkit-appearance: none;
-      cursor: pointer;
-      color: var(--text-secondary);
-    }
-
-    .cta-form select option {
-      background: var(--graphite);
-      color: var(--white-cold);
-    }
-
-    .cta-submit {
-      width: 100%;
-      margin-top: 14px;
-      padding: 16px 34px;
-      text-align: center;
       justify-content: center;
-      font-size: 12px;
+      padding: var(--navbar-h) 60px 60px var(--section-padding-x);
+      max-width: 55%;
+      height: 100%;
     }
-
-    .cta-reveal {
-      opacity: 0;
-      transform: translateY(24px);
-    }
-
-    .cta-reveal.visible {
-      animation: heroRevealUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-      animation-delay: var(--delay, 0s);
-    }
-
-    /* ========== RESPONSIVE — PANTALLAS CORTAS (desktop) ========== */
-    @media (max-height: 700px) {
-      #hero-content {
-        padding-top: clamp(32px, 4vh, 48px);
-        padding-bottom: 20px;
-      }
-      .hero-headline {
-        font-size: clamp(32px, 4.5vw, 56px);
-      }
-      .hero-description {
-        font-size: 14px;
-        line-height: 1.6;
-      }
-      .hero-stats {
-        margin-top: clamp(16px, 3vh, 32px);
-      }
-      .stat-value {
-        font-size: clamp(22px, 2.5vw, 32px);
-      }
-      .hero-overlay-bottom {
-        height: 100px;
-      }
-    }
-
-    @media (max-height: 580px) {
-      #hero-content {
-        padding-top: 24px;
-        padding-bottom: 16px;
-      }
-      .hero-headline {
-        font-size: clamp(26px, 4vw, 40px);
-      }
-      .section-number {
-        margin-bottom: 16px;
-      }
-      .hero-tagline {
-        display: none;
-      }
-      .btn-primary, .btn-outline {
-        padding: 12px 24px;
-        font-size: 10px;
-      }
-      .stat-value {
-        font-size: 20px;
-      }
-      .stat-desc {
-        font-size: 10px;
-      }
-    }
-
-    /* ========== RESPONSIVE 768px ========== */
-    @media (max-width: 768px) {
-      .navbar {
-        padding: 0 24px;
-        height: 60px;
-      }
-
-      .navbar-links {
-        display: none;
-      }
-
-      .navbar-logo {
-        font-size: 15px;
-      }
-
-      #hero-content {
-        padding: 80px 24px 24px;
-        max-width: 100%;
-      }
-
-      .hero-headline {
-        font-size: clamp(32px, 9vw, 48px);
-      }
-
-      .hero-description {
-        font-size: 14px;
-        max-width: 100%;
-      }
-
-      .hero-buttons {
-        flex-direction: column;
-        width: 100%;
-        max-width: 340px;
-      }
-
-      .btn-primary, .btn-outline {
-        justify-content: center;
-        width: 100%;
-        text-align: center;
-      }
-
-      .hero-stats {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 28px 0;
-        margin-top: 40px;
-      }
-
-      .stat-item {
-        padding: 0 20px;
-      }
-
-      .stat-item:nth-child(1),
-      .stat-item:nth-child(3) {
-        border-left: none;
-        padding-left: 0;
-      }
-
-      .stat-desc {
-        max-width: 100%;
-      }
-
-      #benefits {
-        flex-direction: column-reverse;
-      }
-
-      .benefits-content {
-        width: 100%;
-        padding: 48px 24px;
-      }
-
-      .benefits-image {
-        width: 100%;
-        height: 40vh;
-      }
-
-      .benefits-image::before {
-        width: 60px;
-      }
-
-      .benefits-title {
-        font-size: 22px;
-      }
-
-      /* Section 3 responsive */
-      #engineering {
-        padding: 60px 0 40px;
-      }
-
-      .eng-container {
-        grid-template-columns: 1fr;
-        gap: 32px;
-        padding: 0 24px;
-      }
-
-      .eng-labels-left,
-      .eng-labels-right {
-        order: 0;
-        gap: 20px;
-      }
-
-      .eng-labels-left { order: 1; }
-      .eng-image { order: 2; padding: 0; }
-      .eng-labels-right { order: 3; }
-
-      .eng-label-left,
-      .eng-label-right {
-        text-align: left;
-        justify-content: flex-start;
-      }
-
-      .eng-label-left .eng-label-text p {
-        margin-left: 0;
-      }
-
-      .eng-line { width: 32px; }
-
-      .eng-image img {
-        max-width: 100%;
-      }
-
-      /* Section 4 responsive */
-      .cta-content {
-        padding: 100px 24px 60px;
-        max-width: 100%;
-      }
-
-      .cta-headline {
-        font-size: clamp(28px, 7vw, 40px);
-      }
-
-      .cta-form {
-        flex-direction: column;
-      }
-
-      .price-value {
-        font-size: 15px;
-      }
-    }
-
-    /* ========== EDITOR VISUAL — SECCIÓN 3 ========== */
-    .s3-editor-toggle {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      z-index: 9999;
-      font-family: var(--font-display);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--black);
-      background: var(--cyan);
-      border: none;
-      padding: 12px 20px;
-      cursor: pointer;
-      opacity: 0.7;
-      transition: opacity 0.3s;
-    }
-    .s3-editor-toggle:hover { opacity: 1; }
-    .s3-editor-toggle.s3-active {
-      background: #ff4444;
-      color: #fff;
-      opacity: 1;
-    }
-
-    body.s3-editing #engineering {
-      outline: 2px dashed rgba(0, 200, 255, 0.4);
-      outline-offset: -2px;
-    }
-    body.s3-editing .eng-image img {
-      max-width: none !important;
-      width: 100% !important;
-      height: 100% !important;
-      object-fit: contain;
-    }
-
-    .s3-editable {
-      cursor: move !important;
-      outline: 1px dashed transparent;
-      transition: outline-color 0.15s;
-      user-select: none;
-    }
-    .s3-editable:hover {
-      outline-color: rgba(0, 200, 255, 0.4);
-    }
-    .s3-editable.s3-selected {
-      outline-color: var(--cyan) !important;
-      outline-width: 2px;
-    }
-
-    .s3-resize-handle {
-      position: absolute;
-      width: 10px;
-      height: 10px;
-      background: var(--cyan);
-      border: 1px solid var(--black);
-      z-index: 10002;
-      box-sizing: border-box;
-    }
-    .s3-resize-handle.s3-h-se { cursor: nwse-resize; }
-    .s3-resize-handle.s3-h-e  { cursor: ew-resize; }
-
-    .s3-props-panel {
-      position: fixed;
-      right: 24px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 260px;
-      background: rgba(10, 14, 28, 0.96);
-      border: 1px solid rgba(0, 200, 255, 0.25);
-      backdrop-filter: blur(12px);
-      z-index: 10001;
-      padding: 20px;
+    .conv__label {
+      display: inline-block;
       font-family: var(--font-body);
-      color: var(--white-cold);
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-blue);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .conv__headline {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 4vw, 4rem);
+      font-weight: 800;
+      color: var(--dark);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+    .conv__subtitle {
+      font-family: var(--font-body);
+      font-size: 1.1rem;
+      color: var(--mid-gray);
+      margin-bottom: 36px;
+    }
+    .conv__data {
+      display: flex;
+      gap: 48px;
+      margin-bottom: 40px;
+    }
+    .conv__data-label {
+      font-family: var(--font-body);
+      font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--accent-blue);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .conv__data-value {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+    .conv__cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 18px 44px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.3s var(--ease-out-quart), box-shadow 0.3s var(--ease-out-quart);
+      align-self: flex-start;
+    }
+    .conv__cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(0,0,0,0.18);
+    }
+    .conv__cta:active { transform: translateY(0); }
+    .conv__cta-note {
+      font-size: 0.75rem;
+      color: var(--mid-gray);
+      margin-top: 14px;
+    }
+    .conv__cta-note span { color: var(--accent-blue); }
+
+    /* ============================================
+       EDITOR VISUAL — Sección 2
+       ============================================ */
+    .editor-panel {
+      position: fixed;
+      bottom: 80px; right: 24px;
+      z-index: 10000;
+      background: var(--white);
+      border: 1px solid var(--light-gray);
+      border-radius: 16px;
+      padding: 20px;
+      max-width: 340px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.12);
       display: none;
     }
-    .s3-props-panel.s3-visible { display: block; }
-
-    .s3-props-panel h4 {
-      font-family: var(--font-display);
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      color: var(--cyan);
-      margin-bottom: 16px;
-      text-transform: uppercase;
-    }
-
-    .s3-prop-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-    .s3-prop-row label {
-      font-size: 11px;
-      color: var(--text-secondary);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-    .s3-prop-row input[type="number"],
-    .s3-prop-row input[type="range"] {
-      width: 80px;
-      background: rgba(255,255,255,0.07);
-      border: 1px solid rgba(255,255,255,0.15);
-      color: var(--white-cold);
+    .editor-panel.is-open { display: block; }
+    .editor-panel p {
       font-family: var(--font-body);
-      font-size: 12px;
-      padding: 4px 8px;
-      text-align: right;
-    }
-    .s3-prop-row input[type="range"] {
-      width: 100px;
-      padding: 0;
-      background: transparent;
-      border: none;
-    }
-
-    .s3-panel-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 20px;
-    }
-    .s3-panel-actions button {
-      flex: 1;
-      font-family: var(--font-display);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 10px 8px;
-      border: none;
-      cursor: pointer;
-    }
-    .s3-btn-export {
-      background: var(--cyan);
-      color: var(--black);
-    }
-    .s3-btn-cancel {
-      background: rgba(255,255,255,0.08);
-      color: var(--white-cold);
-      border: 1px solid rgba(255,255,255,0.15) !important;
-    }
-
-    .s3-export-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 10003;
-      background: rgba(0,0,0,0.85);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 40px;
-    }
-    .s3-export-modal-inner {
-      background: rgba(10, 14, 28, 0.98);
-      border: 1px solid rgba(0, 200, 255, 0.3);
-      max-width: 700px;
-      width: 100%;
-      max-height: 80vh;
-      display: flex;
-      flex-direction: column;
-      padding: 28px;
-    }
-    .s3-export-modal h3 {
-      font-family: var(--font-display);
-      font-size: 14px;
-      color: var(--cyan);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+      font-size: 0.82rem;
+      color: var(--mid-gray);
+      line-height: 1.5;
       margin-bottom: 16px;
     }
-    .s3-export-modal pre {
-      flex: 1;
-      overflow: auto;
-      background: rgba(0,0,0,0.4);
-      border: 1px solid rgba(255,255,255,0.1);
-      padding: 16px;
-      font-family: 'Courier New', monospace;
-      font-size: 12px;
-      color: var(--text-body);
-      line-height: 1.5;
-      white-space: pre-wrap;
-      word-break: break-all;
-    }
-    .s3-export-modal .s3-modal-actions {
-      display: flex;
-      gap: 12px;
-      margin-top: 16px;
-    }
-    .s3-export-modal .s3-modal-actions button {
-      font-family: var(--font-display);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 12px 24px;
-      border: none;
+    .editor-btn {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.78rem; font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: 1px solid var(--light-gray);
+      background: var(--white);
+      color: var(--dark);
       cursor: pointer;
+      margin-right: 8px;
+      margin-bottom: 8px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .editor-btn:hover { background: var(--off-white); border-color: var(--accent-blue); }
+    .editor-output {
+      display: none;
+      width: 100%;
+      height: 200px;
+      margin-top: 12px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.72rem;
+      padding: 12px;
+      border: 1px solid var(--light-gray);
+      border-radius: 8px;
+      resize: vertical;
+      background: var(--off-white);
+      color: var(--dark);
+    }
+    .editor-output.is-visible { display: block; }
+    .editor-scale {
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--light-gray);
+    }
+    .editor-scale label {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.78rem; font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+    .editor-scale label span { color: var(--accent-blue); font-weight: 700; }
+    .editor-scale input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-blue);
+      cursor: pointer;
+    }
+    .editor-mode .cap__card,
+    .editor-mode .cap__robot {
+      cursor: grab;
+    }
+    .editor-mode .cap__card:hover,
+    .editor-mode .cap__robot:hover {
+      outline: 2px dashed var(--accent-blue);
+      outline-offset: 4px;
+    }
+    .editor-mode .cap__card:active,
+    .editor-mode .cap__robot:active {
+      cursor: grabbing;
+    }
+    .editor-mode .cap__card { transition: none; }
+
+    /* ============================================
+       RESPONSIVE — HEIGHT
+       ============================================ */
+    @media (max-height: 800px) {
+      .hero__headline { font-size: clamp(2.2rem, 4vw, 3.5rem); }
+      .hero__subheadline span { font-size: 1rem; }
+      .hero__accent-line { margin-bottom: 18px; }
+      .hero__subheadline { margin: 16px 0; }
+      .hero__buttons .btn { padding: 12px 28px; font-size: 0.78rem; }
+      .hero__stats { bottom: 20px; gap: 28px; }
+    }
+    @media (max-height: 680px) {
+      .hero__headline { font-size: clamp(1.8rem, 3.5vw, 2.8rem); }
+      .hero__subheadline span { font-size: 0.9rem; line-height: 1.4; }
+      .hero__accent-line { margin-bottom: 12px; }
+      .hero__buttons { margin-top: 12px; }
+      .hero__buttons .btn { padding: 10px 22px; }
+      .hero__stats { bottom: 12px; gap: 20px; }
+      .hero__stat span { font-size: 0.58rem; letter-spacing: 0.08em; }
+      .hero__stat .icon { width: 14px; height: 14px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ======== NAVBAR ======== -->
+  <!-- SVG ICON SPRITE -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="icon-brain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2a5 5 0 0 1 4.9 4 4.5 4.5 0 0 1 2.1 4 4.5 4.5 0 0 1-1.8 3.6A5 5 0 0 1 12 22a5 5 0 0 1-5.2-8.4A4.5 4.5 0 0 1 5 10a4.5 4.5 0 0 1 2.1-4A5 5 0 0 1 12 2z"/>
+      <path d="M12 2v20"/><path d="M8 6.5c1 .5 2.5.8 4 .8s3-.3 4-.8"/>
+      <path d="M8 17.5c1-.5 2.5-.8 4-.8s3 .3 4 .8"/>
+      <path d="M6.8 10c1.2.8 3 1.2 5.2 1.2s4-.4 5.2-1.2"/>
+    </symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16.5 14.5"/>
+      <path d="M17 1h3v3"/><path d="M4 1H1v3"/>
+    </symbol>
+    <symbol id="icon-lightbulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18h6"/><path d="M10 22h4"/>
+      <path d="M12 2a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2z"/>
+      <line x1="12" y1="9" x2="12" y2="13"/><line x1="10" y1="11" x2="14" y2="11"/>
+    </symbol>
+    <symbol id="icon-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17 21v-2a4 4 0 0 0-3-3.87"/><path d="M7 21v-2a4 4 0 0 1 4-4h0a4 4 0 0 1 4 4v2"/>
+      <circle cx="12" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-2.18-3.57"/>
+      <circle cx="19" cy="7" r="3" opacity="0.5"/>
+    </symbol>
+    <symbol id="icon-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 10.2L12 3l9 7.2V21a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10.2z"/><path d="M9 22V12h6v10"/>
+    </symbol>
+    <symbol id="icon-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="9" y="1" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/>
+      <line x1="12" y1="18" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/>
+    </symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2l8 4v6c0 5.25-3.5 9.74-8 11-4.5-1.26-8-5.75-8-11V6l8-4z"/>
+      <polyline points="9 12 11 14 15.5 9.5"/>
+    </symbol>
+    <symbol id="icon-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+    </symbol>
+    <symbol id="icon-wifi-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.86a10 10 0 0 1 14 0"/>
+      <path d="M8.5 16.9a5 5 0 0 1 7 0"/><circle cx="12" cy="20" r="1" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="6 3 20 12 6 21 6 3" fill="currentColor" stroke="none"/>
+    </symbol>
+  </svg>
+
+  <!-- NAVBAR -->
   <nav class="navbar" id="navbar">
-    <a href="#hero" class="navbar-logo">ZENITH</a>
-    <ul class="navbar-links">
-      <li><a href="#hero">EL YATE</a></li>
-      <li><a href="#benefits">TECNOLOGÍA</a></li>
-      <li><a href="#engineering">DISEÑO</a></li>
-      <li><a href="#cta">EXPERIENCIA</a></li>
-      <li><a href="#engineering">ESPECIFICACIONES</a></li>
-    </ul>
-    <a href="#cta" class="navbar-cta">SOLICITAR ACCESO</a>
+    <div class="navbar__logo">TITAN AI</div>
+    <div class="navbar__links">
+      <a href="#hero" class="navbar__link active" data-section="hero">VISIÓN</a>
+      <a href="#capacidades" class="navbar__link" data-section="capacidades">CAPACIDADES</a>
+      <a href="#experiencia" class="navbar__link" data-section="experiencia">EXPERIENCIA</a>
+      <a href="#pre-orden" class="navbar__link navbar__link--cta" data-section="pre-orden">PRE-ORDEN</a>
+    </div>
   </nav>
 
-  <!-- ======== SECTION 1 — HERO ======== -->
-  <section id="hero">
-    <video id="hero-video" autoplay muted playsinline>
-      <source src="./video/hero_video.mp4" type="video/mp4">
-    </video>
-    <div class="hero-overlay"></div>
-    <div class="hero-overlay-bottom"></div>
+  <!-- SCROLL SNAP CONTAINER -->
+  <main class="snap-container" id="snapContainer">
 
-    <div id="hero-content">
-      <span class="section-number">01</span>
+    <!-- SECTION 1 — HERO (video fullscreen de fondo) -->
+    <section class="section section-hero" id="hero">
+      <video class="hero__video" id="heroVideo"
+             src="assets/video-hero-robot.mp4"
+             muted autoplay playsinline
+             preload="auto"
+             fetchpriority="high">
+      </video>
 
-      <h1 class="hero-headline hero-reveal" style="--delay: 0s">
-        El lujo ahora<br>navega <span class="cyan">más lejos</span>
-      </h1>
-
-      <p class="hero-description hero-reveal" style="--delay: 0.18s">
-        ZENITH redefine la experiencia en alta mar.
-        Diseñado para quienes exigen privacidad absoluta,
-        tecnología de última generación y un nivel de confort
-        que no conoce comparación.
-      </p>
-
-      <p class="hero-tagline hero-reveal" style="--delay: 0.28s">
-        No es solo un yate. Es tu mundo, sin límites.
-      </p>
-
-      <div class="hero-buttons hero-reveal" style="--delay: 0.38s">
-        <a href="#" class="btn-primary">SOLICITAR ACCESO →</a>
-        <a href="#" class="btn-outline">▶ EXPLORAR EXPERIENCIA</a>
-      </div>
-
-      <div class="hero-stats hero-reveal" style="--delay: 0.52s">
-        <!-- STAT 1 — Autonomía -->
-        <div class="stat-item">
-          <div class="stat-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="9"/>
-              <path d="M12 3v3"/>
-              <path d="M12 18v3"/>
-              <path d="M3 12h3"/>
-              <path d="M18 12h3"/>
-              <path d="M12 9l-1.5 4L12 12l1.5 1z" fill="currentColor" stroke="none"/>
-            </svg>
+      <div class="hero__overlay">
+        <div class="hero__content" id="heroContent">
+          <div class="hero__accent-line"></div>
+          <h1 class="hero__headline">EL<br>FUTURO<br>VIVE<br>CONTIGO</h1>
+          <div class="hero__subheadline">
+            <span>Inteligente.</span>
+            <span>Confiable.</span>
+            <span>Siempre a tu lado.</span>
           </div>
-          <div class="stat-title">AUTONOMÍA<br>INTELIGENTE</div>
-          <p class="stat-desc">Navegación avanzada sin intervención.</p>
-        </div>
-
-        <!-- STAT 2 — Diseño -->
-        <div class="stat-item">
-          <div class="stat-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="12,2 21,7 21,17 12,22 3,17 3,7"/>
-              <line x1="12" y1="2" x2="12" y2="22"/>
-              <line x1="3" y1="7" x2="21" y2="7"/>
-            </svg>
+          <div class="hero__buttons">
+            <a href="#pre-orden" class="btn btn--primary">Reservar Ahora</a>
+            <a href="#demo" class="btn btn--ghost">
+              <svg class="icon icon--sm"><use href="#icon-play"/></svg>
+              Ver Demo
+            </a>
           </div>
-          <div class="stat-title">DISEÑO<br>FUTURISTA</div>
-          <p class="stat-desc">Líneas aerodinámicas y elegancia pura.</p>
-        </div>
-
-        <!-- STAT 3 — Experiencia -->
-        <div class="stat-item">
-          <div class="stat-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2L4 7v6c0 5.5 3.5 10 8 11 4.5-1 8-5.5 8-11V7l-8-5z"/>
-              <path d="M9 12l2 2 4-4"/>
-            </svg>
-          </div>
-          <div class="stat-title">EXPERIENCIA<br>PRIVADA</div>
-          <p class="stat-desc">Espacios exclusivos para momentos únicos.</p>
-        </div>
-
-        <!-- STAT 4 — Tecnología -->
-        <div class="stat-item">
-          <div class="stat-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="6" y="6" width="12" height="12"/>
-              <circle cx="12" cy="12" r="2.5"/>
-              <line x1="9" y1="3" x2="9" y2="6"/>
-              <line x1="15" y1="3" x2="15" y2="6"/>
-              <line x1="9" y1="18" x2="9" y2="21"/>
-              <line x1="15" y1="18" x2="15" y2="21"/>
-              <line x1="3" y1="9" x2="6" y2="9"/>
-              <line x1="3" y1="15" x2="6" y2="15"/>
-              <line x1="18" y1="9" x2="21" y2="9"/>
-              <line x1="18" y1="15" x2="21" y2="15"/>
-            </svg>
-          </div>
-          <div class="stat-title">TECNOLOGÍA<br>AVANZADA</div>
-          <p class="stat-desc">Innovación que garantiza seguridad y control total.</p>
         </div>
       </div>
+
+      <div class="hero__stats" id="heroStats">
+        <div class="hero__stat">
+          <svg class="icon"><use href="#icon-brain"/></svg>
+          <span>IA ADAPTATIVA</span>
+        </div>
+        <div class="hero__stat">
+          <svg class="icon"><use href="#icon-clock"/></svg>
+          <span>ASISTENCIA 24/7</span>
+        </div>
+        <div class="hero__stat">
+          <svg class="icon"><use href="#icon-lightbulb"/></svg>
+          <span>APRENDIZAJE INTELIGENTE</span>
+        </div>
+        <div class="hero__stat">
+          <svg class="icon"><use href="#icon-users"/></svg>
+          <span>INTERACCIÓN HUMANA</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 — CAPACIDADES (robot sin fondo) -->
+    <section class="section section-capabilities" id="capacidades">
+      <div class="cap__header animate-on-scroll">
+        <span class="cap__label">CAPACIDADES</span>
+        <h2 class="cap__headline">Diseñado para simplificarlo todo.</h2>
+      </div>
+
+      <div class="cap__layout" id="capLayout">
+        <div class="cap__card animate-on-scroll fade-left stagger-1" data-line="1" style="left: 4.8%; top: 0.0%;">
+          <div class="cap__card-icon"><svg class="icon icon--lg"><use href="#icon-home"/></svg></div>
+          <h3 class="cap__card-title">Asistencia en el Hogar</h3>
+          <p class="cap__card-desc">Te ayuda con las tareas del día a día.</p>
+        </div>
+        <div class="cap__card animate-on-scroll fade-left stagger-2" data-line="2" style="left: -3.3%; top: 30.2%;">
+          <div class="cap__card-icon"><svg class="icon icon--lg"><use href="#icon-brain"/></svg></div>
+          <h3 class="cap__card-title">Aprendizaje Inteligente</h3>
+          <p class="cap__card-desc">Aprende tus hábitos para adaptarse a tu vida.</p>
+        </div>
+        <div class="cap__card animate-on-scroll fade-left stagger-3" data-line="3" style="left: 5.6%; top: 66.4%;">
+          <div class="cap__card-icon"><svg class="icon icon--lg"><use href="#icon-mic"/></svg></div>
+          <h3 class="cap__card-title">Interacción por Voz</h3>
+          <p class="cap__card-desc">Conversaciones naturales, respuestas inmediatas.</p>
+        </div>
+
+        <div class="cap__robot animate-on-scroll scale-in" style="left: 32.6%; top: 14.9%;">
+          <img src="assets/robot-sin-fondo.png"
+               alt="Robot TITAN AI de cuerpo completo"
+               loading="lazy">
+        </div>
+
+        <div class="cap__card animate-on-scroll fade-right stagger-1" data-line="4" style="left: 73.2%; top: -3.5%;">
+          <div class="cap__card-icon"><svg class="icon icon--lg"><use href="#icon-shield"/></svg></div>
+          <h3 class="cap__card-title">Monitoreo de Seguridad</h3>
+          <p class="cap__card-desc">Siempre atento a lo que más importa.</p>
+        </div>
+        <div class="cap__card animate-on-scroll fade-right stagger-2" data-line="5" style="left: 79.0%; top: 29.6%;">
+          <div class="cap__card-icon"><svg class="icon icon--lg"><use href="#icon-zap"/></svg></div>
+          <h3 class="cap__card-title">Automatización de Tareas</h3>
+          <p class="cap__card-desc">Gestiona la rutina para que vos puedas crecer.</p>
+        </div>
+        <div class="cap__card animate-on-scroll fade-right stagger-3" data-line="6" style="left: 72.8%; top: 66.5%;">
+          <div class="cap__card-icon"><svg class="icon icon--lg"><use href="#icon-wifi-home"/></svg></div>
+          <h3 class="cap__card-title">Control del Hogar Inteligente</h3>
+          <p class="cap__card-desc">Se conecta perfectamente con tu mundo.</p>
+        </div>
+
+        <svg class="cap__lines" id="capLines" aria-hidden="true"></svg>
+      </div>
+    </section>
+
+    <!-- ========== SECTION 3 — VIDA CON TITAN ========== -->
+    <section class="section section-vida" id="experiencia">
+      <div class="vida__header animate-on-scroll">
+        <p class="vida__label">VIDA CON TITAN</p>
+        <h2 class="vida__headline">Diseñado para la vida real.</h2>
+      </div>
+
+      <div class="vida__grid">
+        <div class="vida__cell animate-on-scroll scale-in stagger-1">
+          <img src="assets/robot-cocina.png" alt="TITAN AI ayudando en la cocina" loading="lazy">
+          <p class="vida__cell-text">Te ayuda en la cocina con total facilidad.</p>
+        </div>
+        <div class="vida__cell animate-on-scroll scale-in stagger-2">
+          <img src="assets/robot-domotica.png" alt="TITAN AI controlando el hogar inteligente" loading="lazy">
+          <p class="vida__cell-text">Hace que tu hogar se sienta conectado y seguro.</p>
+        </div>
+        <div class="vida__cell animate-on-scroll scale-in stagger-3">
+          <img src="assets/robot-escritorio.png" alt="TITAN AI en el escritorio" loading="lazy">
+          <p class="vida__cell-text">Trabaja en la productividad, no solo en tareas.</p>
+        </div>
+        <div class="vida__cell animate-on-scroll scale-in stagger-4">
+          <img src="assets/robot-reunion.png" alt="TITAN AI en reunión familiar" loading="lazy">
+          <p class="vida__cell-text">Se adapta a tu vida, tu trabajo y tus decisiones.</p>
+        </div>
+        <div class="vida__cell animate-on-scroll scale-in stagger-5">
+          <img src="assets/robot-compania.png" alt="TITAN AI acompañando" loading="lazy">
+          <p class="vida__cell-text">Está ahí cuando lo que importa más eres vos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION 4 — CONVERSIÓN ========== -->
+    <section class="section section-conversion" id="pre-orden">
+      <div class="conv__bg">
+        <img src="assets/robot-silla.jpg" alt="Robot TITAN AI sentado en ambiente futurista" loading="lazy">
+      </div>
+      <div class="conv__overlay"></div>
+
+      <div class="conv__content">
+        <p class="conv__label animate-on-scroll stagger-1">PRÓXIMO CAPÍTULO</p>
+        <h2 class="conv__headline animate-on-scroll stagger-2">UNA NUEVA<br>ERA DE<br>VIDA</h2>
+        <p class="conv__subtitle animate-on-scroll stagger-3">Pre-órdenes disponibles ahora.</p>
+
+        <div class="conv__data animate-on-scroll stagger-4">
+          <div class="conv__data-item">
+            <p class="conv__data-label">Precio</p>
+            <p class="conv__data-value">$4.999 USD</p>
+          </div>
+          <div class="conv__data-item">
+            <p class="conv__data-label">Entrega</p>
+            <p class="conv__data-value">Q1 2026 · Mundial</p>
+          </div>
+          <div class="conv__data-item">
+            <p class="conv__data-label">Edición</p>
+            <p class="conv__data-value">EDICIÓN FUNDADOR</p>
+          </div>
+        </div>
+
+        <a href="#" class="conv__cta animate-on-scroll stagger-5">Reservar TITAN AI</a>
+        <p class="conv__cta-note animate-on-scroll stagger-6"><span>●</span> Unidades Fundador limitadas disponibles</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Editor visual (activar con #edit en la URL) -->
+  <div class="editor-panel" id="editorPanel">
+    <p>Arrastrá los elementos para reposicionarlos.<br>Las líneas se actualizan automáticamente.</p>
+    <div class="editor-scale">
+      <label for="editorScale">Tamaño del robot: <span id="editorScaleVal">100</span>%</label>
+      <input type="range" id="editorScale" min="50" max="200" value="100" step="1">
     </div>
-  </section>
-
-  <!-- ======== SECTION 2 — BENEFITS ======== -->
-  <section id="benefits">
-    <div class="benefits-content">
-      <span class="section-number">02</span>
-      <h2 class="benefits-title">Beneficios que marcan<br>la diferencia</h2>
-
-      <div class="benefits-list">
-        <!-- 1. Navegación Autónoma -->
-        <div class="benefit-item" style="--delay: 0s">
-          <div class="benefit-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="5" cy="5" r="2"/>
-              <circle cx="19" cy="19" r="2"/>
-              <path d="M7 5h4a4 4 0 0 1 4 4v2a4 4 0 0 0 4 4"/>
-              <path d="M14 9l2-2-2-2"/>
-            </svg>
-          </div>
-          <div class="benefit-text">
-            <h3>Navegación Autónoma</h3>
-            <p>Sistemas de IA que planifican rutas y optimizan cada travesía.</p>
-          </div>
-        </div>
-
-        <!-- 2. Experiencia Privada -->
-        <div class="benefit-item" style="--delay: 0.1s">
-          <div class="benefit-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="5" y="11" width="14" height="10"/>
-              <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
-              <circle cx="12" cy="16" r="1.5"/>
-            </svg>
-          </div>
-          <div class="benefit-text">
-            <h3>Experiencia Privada</h3>
-            <p>Espacios diseñados para tu confort y privacidad absoluta.</p>
-          </div>
-        </div>
-
-        <!-- 3. Tecnología Integrada -->
-        <div class="benefit-item" style="--delay: 0.2s">
-          <div class="benefit-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="6" y="3" width="12" height="18" rx="1"/>
-              <line x1="12" y1="18" x2="12" y2="18.01" stroke-width="2"/>
-              <path d="M2 8l3 2"/>
-              <path d="M2 12h3"/>
-              <path d="M22 8l-3 2"/>
-              <path d="M22 12h-3"/>
-            </svg>
-          </div>
-          <div class="benefit-text">
-            <h3>Tecnología Integrada</h3>
-            <p>Control total desde cualquier dispositivo, en cualquier parte del mundo.</p>
-          </div>
-        </div>
-
-        <!-- 4. Diseño Aerodinámico -->
-        <div class="benefit-item" style="--delay: 0.3s">
-          <div class="benefit-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 17c3-4 7-5 11-5h5"/>
-              <path d="M5 12c3-4 7-6 11-6h5"/>
-              <path d="M5 7c3-3 7-5 11-5h5"/>
-              <path d="M19 15l3 2"/>
-            </svg>
-          </div>
-          <div class="benefit-text">
-            <h3>Diseño Aerodinámico</h3>
-            <p>Inspirado en la velocidad y la eficiencia para un rendimiento superior.</p>
-          </div>
-        </div>
-
-        <!-- 5. Interiores Premium -->
-        <div class="benefit-item" style="--delay: 0.4s">
-          <div class="benefit-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2l3 7h7l-5.5 4.5 2 7L12 16l-6.5 4.5 2-7L2 9h7z"/>
-            </svg>
-          </div>
-          <div class="benefit-text">
-            <h3>Interiores Premium</h3>
-            <p>Materiales nobles, iluminación ambiental y acabados de la más alta gama.</p>
-          </div>
-        </div>
-
-        <!-- 6. Energía Inteligente -->
-        <div class="benefit-item" style="--delay: 0.5s">
-          <div class="benefit-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M11 20A7 7 0 0 1 4 13c0-3 2-5.5 5-7.5C11 4 12 2 12 2s1 2 3 3.5c3 2 5 4.5 5 7.5a7 7 0 0 1-7 7z"/>
-              <path d="M11 14l1-3 1 3"/>
-              <line x1="12" y1="11" x2="12" y2="9"/>
-            </svg>
-          </div>
-          <div class="benefit-text">
-            <h3>Energía Inteligente</h3>
-            <p>Sistema híbrido eficiente y silencioso que cuida el océano.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="benefits-image">
-      <div class="benefits-image-top"></div>
-      <img src="./imagenes/2.png" alt="ZENITH — Cubierta de lujo con iluminación nocturna">
-    </div>
-  </section>
-
-  <!-- ======== SECTION 3 — ENGINEERING ======== -->
-  <section id="engineering">
-    <div class="eng-header">
-      <span class="section-number">03</span>
-      <h2 class="eng-title">Ingeniería sin límites</h2>
-    </div>
-
-    <div class="eng-container">
-      <!-- Labels izquierda -->
-      <div class="eng-labels-left">
-        <div class="eng-label eng-label-left" style="--delay: 0s">
-          <div class="eng-label-text">
-            <h3>Cubierta Superior</h3>
-            <p>Área de mando y vista panorámica.</p>
-          </div>
-          <span class="eng-line"></span>
-          <span class="eng-dot"></span>
-        </div>
-        <div class="eng-label eng-label-left" style="--delay: 0.12s">
-          <div class="eng-label-text">
-            <h3>Suite Panorámica</h3>
-            <p>Habitaciones de lujo con ventanales inteligentes.</p>
-          </div>
-          <span class="eng-line"></span>
-          <span class="eng-dot"></span>
-        </div>
-        <div class="eng-label eng-label-left" style="--delay: 0.24s">
-          <div class="eng-label-text">
-            <h3>Interiores Modulares</h3>
-            <p>Espacios adaptables para cada ocasión.</p>
-          </div>
-          <span class="eng-line"></span>
-          <span class="eng-dot"></span>
-        </div>
-        <div class="eng-label eng-label-left" style="--delay: 0.36s">
-          <div class="eng-label-text">
-            <h3>Sistema de Propulsión</h3>
-            <p>Motores híbridos de alto rendimiento y bajo consumo.</p>
-          </div>
-          <span class="eng-line"></span>
-          <span class="eng-dot"></span>
-        </div>
-      </div>
-
-      <!-- Imagen central -->
-      <div class="eng-image">
-        <img src="./imagenes/3.png" alt="ZENITH — Vista explosionada de las cubiertas del yate">
-      </div>
-
-      <!-- Labels derecha -->
-      <div class="eng-labels-right">
-        <div class="eng-label eng-label-right" style="--delay: 0.06s">
-          <span class="eng-dot"></span>
-          <span class="eng-line"></span>
-          <div class="eng-label-text">
-            <h3>Sistema Autónomo</h3>
-            <p>IA de navegación y control total del yate.</p>
-          </div>
-        </div>
-        <div class="eng-label eng-label-right" style="--delay: 0.18s">
-          <span class="eng-dot"></span>
-          <span class="eng-line"></span>
-          <div class="eng-label-text">
-            <h3>Paneles Solares</h3>
-            <p>Energía limpia e ilimitada para largas travesías.</p>
-          </div>
-        </div>
-        <div class="eng-label eng-label-right" style="--delay: 0.3s">
-          <span class="eng-dot"></span>
-          <span class="eng-line"></span>
-          <div class="eng-label-text">
-            <h3>Iluminación Inteligente</h3>
-            <p>Luces LED adaptativas que crean ambientes únicos.</p>
-          </div>
-        </div>
-        <div class="eng-label eng-label-right" style="--delay: 0.42s">
-          <span class="eng-dot"></span>
-          <span class="eng-line"></span>
-          <div class="eng-label-text">
-            <h3>Estructura de Titanio</h3>
-            <p>Ligereza, resistencia y máxima seguridad en alta mar.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======== SECTION 4 — CTA ======== -->
-  <section id="cta">
-    <img class="cta-bg" src="./imagenes/4.png" alt="" aria-hidden="true">
-    <div class="cta-overlay"></div>
-
-    <div class="cta-content">
-      <span class="section-number cta-reveal" style="--delay: 0s">04</span>
-
-      <h2 class="cta-headline cta-reveal" style="--delay: 0.1s">
-        Tu próxima travesía<br><span class="cyan">comienza aquí</span>
-      </h2>
-
-      <p class="cta-subtitle cta-reveal" style="--delay: 0.2s">
-        Solicitá acceso exclusivo a ZENITH y descubrí una nueva forma de vivir el océano.
-      </p>
-
-      <div class="price-cards cta-reveal" style="--delay: 0.3s">
-        <div class="price-card">
-          <div>
-            <span class="price-label">Comprar</span>
-            <span class="price-sublabel">Precio de lanzamiento</span>
-          </div>
-          <span class="price-value">USD 28.500.000 →</span>
-        </div>
-        <div class="price-card">
-          <div>
-            <span class="price-label">Alquilar</span>
-            <span class="price-sublabel">Desde</span>
-          </div>
-          <span class="price-value">USD 250.000 / semana →</span>
-        </div>
-      </div>
-
-      <p class="cta-scarcity cta-reveal" style="--delay: 0.4s">
-        Disponibilidad limitada para miembros seleccionados.
-      </p>
-
-      <form class="cta-form cta-reveal" style="--delay: 0.45s" onsubmit="return false;">
-        <input type="text" placeholder="Nombre completo">
-        <input type="email" placeholder="Email">
-        <select>
-          <option value="" disabled selected>País</option>
-          <option value="AR">Argentina</option>
-          <option value="BR">Brasil</option>
-          <option value="CL">Chile</option>
-          <option value="CO">Colombia</option>
-          <option value="ES">España</option>
-          <option value="MX">México</option>
-          <option value="US">Estados Unidos</option>
-          <option value="UY">Uruguay</option>
-          <option value="OTHER">Otro</option>
-        </select>
-      </form>
-
-      <button class="cta-submit btn-primary cta-reveal" style="--delay: 0.5s">SOLICITAR ACCESO PRIVADO →</button>
-    </div>
-  </section>
-
-  <!-- ======== EDITOR VISUAL — BOTÓN ======== -->
-  <button class="s3-editor-toggle" id="s3EditorBtn">&#9881; Editar Sección 3</button>
+    <button class="editor-btn" id="editorSave">💾 Guardar posiciones</button>
+    <button class="editor-btn" id="editorClose">✕ Cerrar editor</button>
+    <textarea class="editor-output" id="editorOutput" readonly></textarea>
+  </div>
 
   <script>
     (function() {
-      /* ===== HERO VIDEO PAUSE + REVEAL ===== */
-      var video = document.getElementById('hero-video');
-      var heroContent = document.getElementById('hero-content');
-      var revealed = false;
+      var snapContainer = document.getElementById('snapContainer');
+      var heroVideo = document.getElementById('heroVideo');
+      var heroContent = document.getElementById('heroContent');
+      var heroStats = document.getElementById('heroStats');
+      var navbar = document.getElementById('navbar');
 
+      /* HERO — VIDEO ENDED REVEAL */
+      var heroRevealed = false;
       function revealHero() {
-        if (revealed) return;
-        revealed = true;
-        heroContent.classList.add('visible');
+        if (heroRevealed) return;
+        heroRevealed = true;
+        heroContent.classList.add('is-revealed');
+        setTimeout(function() {
+          heroStats.querySelectorAll('.hero__stat').forEach(function(stat, i) {
+            setTimeout(function() { stat.classList.add('is-visible'); }, i * 180);
+          });
+        }, 900);
       }
+      heroVideo.addEventListener('ended', revealHero);
+      heroVideo.addEventListener('error', revealHero);
+      setTimeout(revealHero, 7400);
 
-      video.addEventListener('timeupdate', function() {
-        if (video.currentTime >= 7.0) {
-          video.pause();
-          revealHero();
-        }
-      });
-
-      video.addEventListener('ended', revealHero);
-
-      setTimeout(revealHero, 10000);
-
-      /* ===== NAVBAR SCROLL STATE ===== */
-      window.addEventListener('scroll', function() {
-        document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 80);
-      });
-
-      /* ===== DUAL INTERSECTION OBSERVER — BENEFITS ===== */
-      var benefitItems = document.querySelectorAll('.benefit-item');
-
-      var elementObserver = new IntersectionObserver(function(entries) {
+      /* DUAL INTERSECTION OBSERVERS */
+      var scrollObserver = new IntersectionObserver(function(entries) {
         entries.forEach(function(entry) {
           if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            elementObserver.unobserve(entry.target);
+            entry.target.classList.add('is-visible');
+            scrollObserver.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.15 });
-
-      benefitItems.forEach(function(item) {
-        elementObserver.observe(item);
-      });
+      }, { threshold: 0.15, root: snapContainer });
 
       var sectionObserver = new IntersectionObserver(function(entries) {
         entries.forEach(function(entry) {
           if (entry.isIntersecting) {
-            benefitItems.forEach(function(item) {
-              item.classList.add('visible');
+            entry.target.querySelectorAll('.animate-on-scroll').forEach(function(child) {
+              child.classList.add('is-visible');
             });
-            sectionObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.3 });
-
-      sectionObserver.observe(document.getElementById('benefits'));
-
-      /* ===== DUAL INTERSECTION OBSERVER — ENGINEERING ===== */
-      var engLabels = document.querySelectorAll('.eng-label');
-
-      var engElementObserver = new IntersectionObserver(function(entries) {
-        entries.forEach(function(entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            engElementObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.15 });
-
-      engLabels.forEach(function(label) {
-        engElementObserver.observe(label);
-      });
-
-      var engSectionObserver = new IntersectionObserver(function(entries) {
-        entries.forEach(function(entry) {
-          if (entry.isIntersecting) {
-            engLabels.forEach(function(label) {
-              label.classList.add('visible');
-            });
-            engSectionObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.3 });
-
-      engSectionObserver.observe(document.getElementById('engineering'));
-
-      /* ===== INTERSECTION OBSERVER — CTA ===== */
-      var ctaReveals = document.querySelectorAll('.cta-reveal');
-
-      var ctaElementObserver = new IntersectionObserver(function(entries) {
-        entries.forEach(function(entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            ctaElementObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.15 });
-
-      ctaReveals.forEach(function(el) {
-        ctaElementObserver.observe(el);
-      });
-
-      var ctaSectionObserver = new IntersectionObserver(function(entries) {
-        entries.forEach(function(entry) {
-          if (entry.isIntersecting) {
-            ctaReveals.forEach(function(el) {
-              el.classList.add('visible');
-            });
-            ctaSectionObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.3 });
-
-      ctaSectionObserver.observe(document.getElementById('cta'));
-
-      /* ===== SMOOTH SCROLL NAV LINKS ===== */
-      document.querySelectorAll('.navbar-links a, .navbar-cta, .navbar-logo').forEach(function(link) {
-        link.addEventListener('click', function(e) {
-          var href = this.getAttribute('href');
-          if (href && href.startsWith('#')) {
-            var target = document.querySelector(href);
-            if (target) {
-              e.preventDefault();
-              target.scrollIntoView({ behavior: 'smooth' });
-            }
-          }
-        });
-      });
-
-      /* ===== EDITOR VISUAL — SECCIÓN 3 ===== */
-      (function() {
-        var editorBtn = document.getElementById('s3EditorBtn');
-        var isEditing = false;
-        var originalStyles = new Map();
-        var selectedEls = []; // MULTI-SELECT: array de elementos seleccionados
-        var propsPanel = null;
-        var dragState = null;
-        var resizeState = null;
-        var handles = [];
-        var engSection = document.getElementById('engineering');
-        var engContainer = engSection.querySelector('.eng-container');
-
-        function getEditableElements() {
-          var els = [];
-          var img = engContainer.querySelector('.eng-image');
-          if (img) els.push({ el: img, type: 'image', label: 'Imagen Central' });
-          engContainer.querySelectorAll('.eng-label').forEach(function(label, i) {
-            var side = label.classList.contains('eng-label-left') ? 'left' : 'right';
-            var h3 = label.querySelector('h3');
-            var title = h3 ? h3.textContent : ('Label ' + i);
-            els.push({ el: label, type: 'label', label: title, index: i, side: side });
-          });
-          engContainer.querySelectorAll('.eng-line').forEach(function(line, i) {
-            els.push({ el: line, type: 'line', label: 'Linea ' + i, index: i });
-          });
-          engContainer.querySelectorAll('.eng-dot').forEach(function(dot, i) {
-            els.push({ el: dot, type: 'dot', label: 'Dot ' + i, index: i });
-          });
-          return els;
-        }
-
-        function saveOriginalStyles(editables) {
-          originalStyles.clear();
-          editables.forEach(function(item) {
-            originalStyles.set(item.el, item.el.getAttribute('style') || '');
-          });
-          originalStyles.set(engContainer, engContainer.getAttribute('style') || '');
-          // Guardar contenedores de labels para poder restaurarlos
-          var labelsLeft = engContainer.querySelector('.eng-labels-left');
-          var labelsRight = engContainer.querySelector('.eng-labels-right');
-          var engImage = engContainer.querySelector('.eng-image');
-          if (labelsLeft) originalStyles.set(labelsLeft, labelsLeft.getAttribute('style') || '');
-          if (labelsRight) originalStyles.set(labelsRight, labelsRight.getAttribute('style') || '');
-          if (engImage) originalStyles.set(engImage, engImage.getAttribute('style') || '');
-        }
-
-        function convertToAbsolute(editables) {
-          var containerRect = engContainer.getBoundingClientRect();
-          var positions = [];
-          editables.forEach(function(item) {
-            var rect = item.el.getBoundingClientRect();
-            positions.push({
-              left: rect.left - containerRect.left,
-              top: rect.top - containerRect.top,
-              width: rect.width,
-              height: rect.height
-            });
-          });
-
-          // Neutralizar contenedores de labels para que position:absolute
-          // funcione relativo a engContainer (no al contenedor padre)
-          var labelsLeft = engContainer.querySelector('.eng-labels-left');
-          var labelsRight = engContainer.querySelector('.eng-labels-right');
-          if (labelsLeft) {
-            labelsLeft.style.position = 'static';
-            labelsLeft.style.display = 'contents';
-            labelsLeft.style.zIndex = 'auto';
-          }
-          if (labelsRight) {
-            labelsRight.style.position = 'static';
-            labelsRight.style.display = 'contents';
-            labelsRight.style.zIndex = 'auto';
-          }
-
-          engContainer.style.display = 'block';
-          engContainer.style.position = 'relative';
-          engContainer.style.height = containerRect.height + 'px';
-          engContainer.style.gridTemplateColumns = 'none';
-
-          editables.forEach(function(item, i) {
-            var pos = positions[i];
-            item.el.style.position = 'absolute';
-            item.el.style.left = pos.left + 'px';
-            item.el.style.top = pos.top + 'px';
-            item.el.style.width = pos.width + 'px';
-            if (item.type !== 'label') {
-              item.el.style.height = pos.height + 'px';
-            }
-            item.el.style.margin = '0';
-            item.el.style.transform = 'none';
-            item.el.style.opacity = '1';
-            // En modo edición todos al mismo z-index base
-            item.el.style.zIndex = '10';
-            item.el.classList.add('s3-editable');
-          });
-        }
-
-        function createPropsPanel() {
-          var panel = document.createElement('div');
-          panel.className = 's3-props-panel';
-          panel.innerHTML =
-            '<h4 id="s3PropTitle">Seleccionar elemento</h4>' +
-            '<p id="s3MultiInfo" style="display:none;font-size:11px;color:var(--cyan);margin-bottom:12px"></p>' +
-            '<div class="s3-prop-row"><label>X</label><input type="number" id="s3PropX" step="1"></div>' +
-            '<div class="s3-prop-row"><label>Y</label><input type="number" id="s3PropY" step="1"></div>' +
-            '<div class="s3-prop-row"><label>Ancho</label><input type="number" id="s3PropW" step="1"></div>' +
-            '<div class="s3-prop-row"><label>Alto</label><input type="number" id="s3PropH" step="1"></div>' +
-            '<div class="s3-prop-row" id="s3FontRow" style="display:none"><label>Font</label><input type="range" id="s3PropFont" min="6" max="28" step="1"><span id="s3FontVal" style="font-size:11px;color:var(--cyan);width:30px;text-align:right">10</span></div>' +
-            '<div class="s3-prop-row" id="s3ThickRow" style="display:none"><label>Grosor</label><input type="range" id="s3PropThick" min="1" max="6" step="1"><span id="s3ThickVal" style="font-size:11px;color:var(--cyan);width:30px;text-align:right">1</span></div>' +
-            '<div class="s3-panel-actions">' +
-              '<button class="s3-btn-export" id="s3BtnExport">Exportar</button>' +
-              '<button class="s3-btn-cancel" id="s3BtnCancel">Cancelar</button>' +
-            '</div>' +
-            '<p style="font-size:9px;color:var(--text-secondary);margin-top:12px;text-align:center">Shift+clic = seleccionar varios</p>';
-          document.body.appendChild(panel);
-          return panel;
-        }
-
-        function updatePropsPanel(item) {
-          if (!propsPanel) return;
-          propsPanel.classList.add('s3-visible');
-          var multiInfo = document.getElementById('s3MultiInfo');
-
-          if (selectedEls.length > 1) {
-            document.getElementById('s3PropTitle').textContent = selectedEls.length + ' elementos';
-            multiInfo.style.display = 'block';
-            multiInfo.textContent = 'Mover: arrastra cualquiera. Todos se mueven juntos.';
-          } else {
-            multiInfo.style.display = 'none';
-          }
-
-          if (!item) return;
-          var el = item.el;
-          var x = Math.round(parseFloat(el.style.left) || 0);
-          var y = Math.round(parseFloat(el.style.top) || 0);
-          var w = Math.round(parseFloat(el.style.width) || el.getBoundingClientRect().width);
-          var h = Math.round(parseFloat(el.style.height) || el.getBoundingClientRect().height);
-
-          if (selectedEls.length <= 1) {
-            document.getElementById('s3PropTitle').textContent = item.label || item.type;
-          }
-          document.getElementById('s3PropX').value = x;
-          document.getElementById('s3PropY').value = y;
-          document.getElementById('s3PropW').value = w;
-          document.getElementById('s3PropH').value = h;
-
-          var fontRow = document.getElementById('s3FontRow');
-          var thickRow = document.getElementById('s3ThickRow');
-          fontRow.style.display = 'none';
-          thickRow.style.display = 'none';
-
-          if (item.type === 'label') {
-            fontRow.style.display = 'flex';
-            var h3 = el.querySelector('h3');
-            if (h3) {
-              var fs = Math.round(parseFloat(getComputedStyle(h3).fontSize));
-              document.getElementById('s3PropFont').value = fs;
-              document.getElementById('s3FontVal').textContent = fs + 'px';
-            }
-          }
-          if (item.type === 'line') {
-            thickRow.style.display = 'flex';
-            var thick = Math.round(parseFloat(el.style.height) || 1);
-            document.getElementById('s3PropThick').value = thick;
-            document.getElementById('s3ThickVal').textContent = thick + 'px';
-          }
-        }
-
-        function clearSelection() {
-          selectedEls.forEach(function(el) { el.classList.remove('s3-selected'); });
-          selectedEls = [];
-          removeHandles();
-        }
-
-        function addToSelection(el) {
-          if (selectedEls.indexOf(el) === -1) {
-            selectedEls.push(el);
-            el.classList.add('s3-selected');
-            el.style.zIndex = '20'; // Elevar seleccionado
-          }
-        }
-
-        function removeHandles() {
-          handles.forEach(function(h) { h.remove(); });
-          handles = [];
-        }
-
-        function createHandles(el) {
-          removeHandles();
-
-          var hSE = document.createElement('div');
-          hSE.className = 's3-resize-handle s3-h-se';
-          engContainer.appendChild(hSE);
-          handles.push(hSE);
-
-          var hE = document.createElement('div');
-          hE.className = 's3-resize-handle s3-h-e';
-          engContainer.appendChild(hE);
-          handles.push(hE);
-
-          positionHandles(el);
-
-          hSE.addEventListener('mousedown', function(e) {
-            e.stopPropagation();
-            e.preventDefault();
-            resizeState = {
-              el: el,
-              startX: e.clientX,
-              startY: e.clientY,
-              startW: parseFloat(el.style.width),
-              startH: parseFloat(el.style.height) || el.getBoundingClientRect().height,
-              mode: 'se'
-            };
-          });
-
-          hE.addEventListener('mousedown', function(e) {
-            e.stopPropagation();
-            e.preventDefault();
-            resizeState = {
-              el: el,
-              startX: e.clientX,
-              startW: parseFloat(el.style.width),
-              mode: 'e'
-            };
-          });
-        }
-
-        function positionHandles(el) {
-          if (handles.length < 2) return;
-          var left = parseFloat(el.style.left) || 0;
-          var top = parseFloat(el.style.top) || 0;
-          var w = parseFloat(el.style.width) || el.getBoundingClientRect().width;
-          var h = parseFloat(el.style.height) || el.getBoundingClientRect().height;
-          handles[0].style.left = (left + w - 5) + 'px';
-          handles[0].style.top = (top + h - 5) + 'px';
-          handles[1].style.left = (left + w - 5) + 'px';
-          handles[1].style.top = (top + h / 2 - 5) + 'px';
-        }
-
-        function findEditableItem(el) {
-          var editables = getEditableElements();
-          for (var i = 0; i < editables.length; i++) {
-            if (editables[i].el === el || editables[i].el.contains(el)) {
-              return editables[i];
-            }
-          }
-          return null;
-        }
-
-        function onMouseDown(e) {
-          if (!isEditing) return;
-          if (e.target.classList.contains('s3-resize-handle')) return;
-          if (propsPanel && propsPanel.contains(e.target)) return;
-          if (e.target.id === 's3BtnExport' || e.target.id === 's3BtnCancel') return;
-          if (e.target.closest('.s3-export-modal')) return;
-
-          var target = e.target.closest('.s3-editable');
-          if (!target) {
-            clearSelection();
-            if (propsPanel) propsPanel.classList.remove('s3-visible');
-            return;
-          }
-
-          e.preventDefault();
-
-          var isShift = e.shiftKey;
-
-          if (isShift) {
-            // MULTI-SELECT: agregar/quitar de la selección
-            var idx = selectedEls.indexOf(target);
-            if (idx !== -1) {
-              // Ya estaba seleccionado, quitar
-              selectedEls.splice(idx, 1);
-              target.classList.remove('s3-selected');
-              target.style.zIndex = '10';
-            } else {
-              addToSelection(target);
-            }
-            removeHandles();
-            if (selectedEls.length === 1) {
-              createHandles(selectedEls[0]);
-            }
-            var lastItem = findEditableItem(selectedEls[selectedEls.length - 1] || target);
-            updatePropsPanel(lastItem);
-          } else {
-            // Clic normal: si el target ya está en la selección múltiple, no limpiar
-            if (selectedEls.length > 1 && selectedEls.indexOf(target) !== -1) {
-              // Mantener selección múltiple, iniciar drag grupal
-            } else {
-              // Selección individual
-              clearSelection();
-              addToSelection(target);
-              var item = findEditableItem(target);
-              if (item) updatePropsPanel(item);
-              createHandles(target);
-            }
-          }
-
-          // Preparar drag (individual o grupal)
-          var startX = e.clientX;
-          var startY = e.clientY;
-          var startPositions = selectedEls.map(function(el) {
-            return {
-              el: el,
-              startLeft: parseFloat(el.style.left) || 0,
-              startTop: parseFloat(el.style.top) || 0
-            };
-          });
-
-          dragState = {
-            startX: startX,
-            startY: startY,
-            elements: startPositions,
-            primary: target // El elemento que se arrastra (para actualizar panel)
-          };
-        }
-
-        function onMouseMove(e) {
-          if (resizeState) {
-            e.preventDefault();
-            var rs = resizeState;
-            var dx = e.clientX - rs.startX;
-            if (rs.mode === 'se') {
-              var dy = e.clientY - rs.startY;
-              rs.el.style.width = Math.max(10, rs.startW + dx) + 'px';
-              rs.el.style.height = Math.max(2, rs.startH + dy) + 'px';
-            } else if (rs.mode === 'e') {
-              rs.el.style.width = Math.max(10, rs.startW + dx) + 'px';
-            }
-            positionHandles(rs.el);
-            var item = findEditableItem(rs.el);
-            if (item) updatePropsPanel(item);
-            return;
-          }
-          if (!dragState) return;
-          e.preventDefault();
-          var dx = e.clientX - dragState.startX;
-          var dy = e.clientY - dragState.startY;
-
-          // Mover TODOS los elementos seleccionados
-          dragState.elements.forEach(function(entry) {
-            entry.el.style.left = (entry.startLeft + dx) + 'px';
-            entry.el.style.top = (entry.startTop + dy) + 'px';
-          });
-
-          if (selectedEls.length === 1) {
-            positionHandles(selectedEls[0]);
-          }
-          var item = findEditableItem(dragState.primary);
-          if (item) updatePropsPanel(item);
-        }
-
-        function onMouseUp(e) {
-          dragState = null;
-          resizeState = null;
-        }
-
-        function getFirstSelected() {
-          return selectedEls.length > 0 ? selectedEls[selectedEls.length - 1] : null;
-        }
-
-        function bindPropInputs() {
-          document.getElementById('s3PropX').addEventListener('input', function() {
-            var el = getFirstSelected();
-            if (el) { el.style.left = this.value + 'px'; positionHandles(el); }
-          });
-          document.getElementById('s3PropY').addEventListener('input', function() {
-            var el = getFirstSelected();
-            if (el) { el.style.top = this.value + 'px'; positionHandles(el); }
-          });
-          document.getElementById('s3PropW').addEventListener('input', function() {
-            var el = getFirstSelected();
-            if (el) { el.style.width = this.value + 'px'; positionHandles(el); }
-          });
-          document.getElementById('s3PropH').addEventListener('input', function() {
-            var el = getFirstSelected();
-            if (el) { el.style.height = this.value + 'px'; positionHandles(el); }
-          });
-          document.getElementById('s3PropFont').addEventListener('input', function() {
-            var val = this.value;
-            // Aplicar a TODOS los seleccionados que sean labels
-            selectedEls.forEach(function(el) {
-              var h3 = el.querySelector('h3');
-              var p = el.querySelector('p');
-              if (h3) h3.style.fontSize = val + 'px';
-              if (p) p.style.fontSize = Math.max(8, parseInt(val) - 2) + 'px';
-            });
-            document.getElementById('s3FontVal').textContent = val + 'px';
-          });
-          document.getElementById('s3PropThick').addEventListener('input', function() {
-            var val = this.value;
-            selectedEls.forEach(function(el) {
-              if (el.classList.contains('eng-line')) {
-                el.style.height = val + 'px';
-              }
-            });
-            document.getElementById('s3ThickVal').textContent = val + 'px';
-            document.getElementById('s3PropH').value = val;
-            var el = getFirstSelected();
-            if (el) positionHandles(el);
-          });
-          document.getElementById('s3BtnExport').addEventListener('click', exportConfig);
-          document.getElementById('s3BtnCancel').addEventListener('click', deactivateEditor);
-        }
-
-        function exportConfig() {
-          var editables = getEditableElements();
-          var containerRect = engContainer.getBoundingClientRect();
-          var config = {
-            timestamp: new Date().toISOString(),
-            viewport: { width: window.innerWidth, height: window.innerHeight },
-            containerSize: { width: Math.round(containerRect.width), height: Math.round(containerRect.height) },
-            elements: []
-          };
-
-          editables.forEach(function(item) {
-            var el = item.el;
-            var entry = {
-              type: item.type,
-              label: item.label,
-              index: item.index !== undefined ? item.index : null,
-              side: item.side || null,
-              left: Math.round(parseFloat(el.style.left) || 0),
-              top: Math.round(parseFloat(el.style.top) || 0),
-              width: Math.round(parseFloat(el.style.width) || el.getBoundingClientRect().width),
-              height: Math.round(parseFloat(el.style.height) || el.getBoundingClientRect().height)
-            };
-
-            if (item.type === 'label') {
-              var h3 = el.querySelector('h3');
-              var p = el.querySelector('p');
-              entry.titleFontSize = h3 ? Math.round(parseFloat(getComputedStyle(h3).fontSize)) : null;
-              entry.descFontSize = p ? Math.round(parseFloat(getComputedStyle(p).fontSize)) : null;
-            }
-            if (item.type === 'line') {
-              entry.thickness = Math.round(parseFloat(el.style.height) || 1);
-              entry.length = entry.width;
-            }
-            if (item.type === 'dot') {
-              entry.size = entry.width;
-            }
-            config.elements.push(entry);
-          });
-
-          var jsonStr = JSON.stringify(config, null, 2);
-          var modal = document.createElement('div');
-          modal.className = 's3-export-modal';
-          modal.innerHTML =
-            '<div class="s3-export-modal-inner">' +
-              '<h3>Configuracion Exportada</h3>' +
-              '<pre id="s3ExportCode">' + jsonStr + '</pre>' +
-              '<div class="s3-modal-actions">' +
-                '<button class="s3-btn-export" id="s3CopyBtn">Copiar al Portapapeles</button>' +
-                '<button class="s3-btn-cancel" id="s3CloseModal">Cerrar</button>' +
-              '</div>' +
-            '</div>';
-          document.body.appendChild(modal);
-
-          document.getElementById('s3CopyBtn').addEventListener('click', function() {
-            navigator.clipboard.writeText(jsonStr).then(function() {
-              document.getElementById('s3CopyBtn').textContent = 'Copiado!';
+            if (entry.target.id === 'capacidades') {
+              drawCapabilityLines();
               setTimeout(function() {
-                document.getElementById('s3CopyBtn').textContent = 'Copiar al Portapapeles';
-              }, 2000);
-            });
-          });
-          document.getElementById('s3CloseModal').addEventListener('click', function() {
-            modal.remove();
-          });
-        }
-
-        function activateEditor() {
-          if (isEditing) return;
-          isEditing = true;
-          document.body.classList.add('s3-editing');
-          editorBtn.classList.add('s3-active');
-          editorBtn.innerHTML = '&#10005; Cerrar Editor';
-
-          engSection.scrollIntoView({ behavior: 'smooth' });
-
-          setTimeout(function() {
-            var editables = getEditableElements();
-            saveOriginalStyles(editables);
-            convertToAbsolute(editables);
-
-            propsPanel = createPropsPanel();
-            bindPropInputs();
-
-            document.addEventListener('mousedown', onMouseDown);
-            document.addEventListener('mousemove', onMouseMove);
-            document.addEventListener('mouseup', onMouseUp);
-          }, 600);
-        }
-
-        function deactivateEditor() {
-          if (!isEditing) return;
-          isEditing = false;
-          document.body.classList.remove('s3-editing');
-          editorBtn.classList.remove('s3-active');
-          editorBtn.innerHTML = '&#9881; Editar Seccion 3';
-
-          originalStyles.forEach(function(style, el) {
-            if (style) {
-              el.setAttribute('style', style);
-            } else {
-              el.removeAttribute('style');
+                document.querySelectorAll('.cap__lines path').forEach(function(line, i) {
+                  setTimeout(function() { line.classList.add('is-drawn'); }, i * 200);
+                });
+                document.querySelectorAll('.cap__lines circle').forEach(function(dot, i) {
+                  setTimeout(function() { dot.classList.add('is-drawn'); }, i * 200 + 800);
+                });
+              }, 700);
             }
-            el.classList.remove('s3-editable', 's3-selected');
+          }
+        });
+      }, { threshold: 0.4, root: snapContainer });
+
+      document.querySelectorAll('.animate-on-scroll').forEach(function(el) { scrollObserver.observe(el); });
+      document.querySelectorAll('.section').forEach(function(s) { sectionObserver.observe(s); });
+
+      /* SVG CONNECTION LINES */
+      window.drawCapabilityLines = drawCapabilityLines;
+      function drawCapabilityLines() {
+        var layout = document.getElementById('capLayout');
+        var svg = document.getElementById('capLines');
+        var robotImg = document.querySelector('.cap__robot img');
+        var cards = document.querySelectorAll('.cap__card');
+        if (!layout || !svg || !robotImg) return;
+
+        var layoutRect = layout.getBoundingClientRect();
+        var robotRect = robotImg.getBoundingClientRect();
+        var anchors = {
+          1: { x: 0.30, y: 0.38 }, 2: { x: 0.25, y: 0.50 }, 3: { x: 0.32, y: 0.65 },
+          4: { x: 0.70, y: 0.38 }, 5: { x: 0.75, y: 0.50 }, 6: { x: 0.68, y: 0.65 }
+        };
+
+        svg.innerHTML = '';
+        svg.setAttribute('viewBox', '0 0 ' + layoutRect.width + ' ' + layoutRect.height);
+
+        cards.forEach(function(card) {
+          var id = parseInt(card.dataset.line);
+          var a = anchors[id];
+          if (!a) return;
+
+          var cr = card.getBoundingClientRect();
+          var isLeft = id <= 3;
+          var cx = isLeft ? (cr.right - layoutRect.left) : (cr.left - layoutRect.left);
+          var cy = (cr.top + cr.height / 2) - layoutRect.top;
+          var rx = (robotRect.left - layoutRect.left) + (robotRect.width * a.x);
+          var ry = (robotRect.top - layoutRect.top) + (robotRect.height * a.y);
+
+          var mid = (cx + rx) / 2;
+          var cpX = isLeft ? mid + 20 : mid - 20;
+
+          var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', 'M ' + cx + ' ' + cy + ' Q ' + cpX + ' ' + cy + ' ' + rx + ' ' + ry);
+          svg.appendChild(path);
+
+          var len = path.getTotalLength();
+          path.style.setProperty('--line-length', len);
+          path.style.strokeDasharray = len;
+
+          var circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          circle.setAttribute('cx', rx); circle.setAttribute('cy', ry); circle.setAttribute('r', '3');
+          svg.appendChild(circle);
+        });
+      }
+
+      var resizeTimer;
+      window.addEventListener('resize', function() {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function() {
+          drawCapabilityLines();
+          document.querySelectorAll('.cap__lines path').forEach(function(l) { l.classList.add('is-drawn'); });
+          document.querySelectorAll('.cap__lines circle').forEach(function(d) { d.classList.add('is-drawn'); });
+        }, 250);
+      });
+
+      /* NAVBAR SCROLL */
+      snapContainer.addEventListener('scroll', function() {
+        navbar.classList.toggle('navbar--scrolled', snapContainer.scrollTop > 80);
+      });
+
+      var navLinks = document.querySelectorAll('.navbar__link[data-section]');
+      var navObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            var id = entry.target.id;
+            navLinks.forEach(function(link) {
+              link.classList.toggle('active', link.dataset.section === id);
+            });
+          }
+        });
+      }, { threshold: 0.5, root: snapContainer });
+      document.querySelectorAll('.section').forEach(function(s) { navObserver.observe(s); });
+
+      navLinks.forEach(function(link) {
+        link.addEventListener('click', function(e) {
+          var t = document.getElementById(this.dataset.section);
+          if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+        });
+      });
+    })();
+
+    /* ============================================
+       EDITOR VISUAL — Sección 2
+       ============================================ */
+    (function() {
+      var panel = document.getElementById('editorPanel');
+      var saveBtn = document.getElementById('editorSave');
+      var closeBtn = document.getElementById('editorClose');
+      var output = document.getElementById('editorOutput');
+      var scaleSlider = document.getElementById('editorScale');
+      var scaleVal = document.getElementById('editorScaleVal');
+      var layout = document.getElementById('capLayout');
+      var svg = document.getElementById('capLines');
+      var isEditing = false;
+      var robotScale = 1;
+      var originalStyles = [];
+      var dragging = null;
+      var dragOffset = { x: 0, y: 0 };
+      var rafId = null;
+
+      function getDraggables() {
+        var cards = Array.from(layout.querySelectorAll('.cap__card'));
+        var robot = layout.querySelector('.cap__robot');
+        return cards.concat(robot);
+      }
+
+      function enterEditMode() {
+        isEditing = true;
+        document.body.classList.add('editor-mode');
+        panel.classList.add('is-open');
+        output.classList.remove('is-visible');
+        output.value = '';
+
+        var layoutRect = layout.getBoundingClientRect();
+        originalStyles = [];
+
+        var draggables = getDraggables();
+        draggables.forEach(function(el) {
+          var rect = el.getBoundingClientRect();
+          originalStyles.push({
+            el: el,
+            position: el.style.position,
+            left: el.style.left,
+            top: el.style.top,
+            width: el.style.width,
+            zIndex: el.style.zIndex
           });
+          el.style.position = 'absolute';
+          el.style.left = (rect.left - layoutRect.left) + 'px';
+          el.style.top = (rect.top - layoutRect.top) + 'px';
+          el.style.width = rect.width + 'px';
+          el.style.zIndex = '5';
+        });
 
-          clearSelection();
-          if (propsPanel) { propsPanel.remove(); propsPanel = null; }
-          document.removeEventListener('mousedown', onMouseDown);
-          document.removeEventListener('mousemove', onMouseMove);
-          document.removeEventListener('mouseup', onMouseUp);
+        layout.style.display = 'block';
+        layout.style.position = 'relative';
+        layout.style.height = layoutRect.height + 'px';
 
-          // Forzar re-render del grid
-          engContainer.offsetHeight;
+        draggables.forEach(function(el) {
+          el.addEventListener('pointerdown', onPointerDown);
+        });
+      }
 
-          // BULLETPROOF: Forzar visibilidad de TODOS los labels con inline styles.
-          // No dependemos de re-disparar la CSS animation (no funciona con forwards).
-          engSection.querySelectorAll('.eng-label').forEach(function(label) {
-            label.classList.add('visible');
-            label.style.opacity = '1';
-            label.style.transform = 'translateX(0)';
-            label.style.animation = 'none';
+      function exitEditMode() {
+        isEditing = false;
+        document.body.classList.remove('editor-mode');
+        panel.classList.remove('is-open');
+
+        var draggables = getDraggables();
+        draggables.forEach(function(el) {
+          el.removeEventListener('pointerdown', onPointerDown);
+        });
+
+        originalStyles.forEach(function(s) {
+          s.el.style.position = s.position;
+          s.el.style.left = s.left;
+          s.el.style.top = s.top;
+          s.el.style.width = s.width;
+          s.el.style.zIndex = s.zIndex;
+        });
+
+        layout.style.display = '';
+        layout.style.position = '';
+        layout.style.height = '';
+
+        var robotImg = layout.querySelector('.cap__robot img');
+        if (robotImg) { robotImg.style.transform = ''; robotImg.style.transformOrigin = ''; }
+        robotScale = 1;
+        scaleSlider.value = 100;
+        scaleVal.textContent = '100';
+
+        svg.innerHTML = '';
+        if (typeof window.drawCapabilityLines === 'function') window.drawCapabilityLines();
+      }
+
+      function onPointerDown(e) {
+        if (!isEditing) return;
+        dragging = this;
+        dragging.style.zIndex = '100';
+        var rect = dragging.getBoundingClientRect();
+        dragOffset.x = e.clientX - rect.left;
+        dragOffset.y = e.clientY - rect.top;
+        dragging.setPointerCapture(e.pointerId);
+        dragging.addEventListener('pointermove', onPointerMove);
+        dragging.addEventListener('pointerup', onPointerUp);
+        e.preventDefault();
+      }
+
+      function onPointerMove(e) {
+        if (!dragging) return;
+        var layoutRect = layout.getBoundingClientRect();
+        var newLeft = e.clientX - layoutRect.left - dragOffset.x;
+        var newTop = e.clientY - layoutRect.top - dragOffset.y;
+        dragging.style.left = newLeft + 'px';
+        dragging.style.top = newTop + 'px';
+        if (!rafId) {
+          rafId = requestAnimationFrame(function() {
+            updateLinesEditor();
+            rafId = null;
           });
         }
+      }
 
-        editorBtn.addEventListener('click', function() {
-          if (isEditing) deactivateEditor();
-          else activateEditor();
+      function onPointerUp(e) {
+        if (!dragging) return;
+        dragging.style.zIndex = '5';
+        dragging.removeEventListener('pointermove', onPointerMove);
+        dragging.removeEventListener('pointerup', onPointerUp);
+        dragging.releasePointerCapture(e.pointerId);
+        dragging = null;
+        updateLinesEditor();
+      }
+
+      function updateLinesEditor() {
+        var robotEl = layout.querySelector('.cap__robot');
+        var cards = layout.querySelectorAll('.cap__card');
+        var robotImg = robotEl.querySelector('img');
+        if (!robotEl || !robotImg || !cards.length) return;
+
+        var layoutRect = layout.getBoundingClientRect();
+        var robotRect = robotImg.getBoundingClientRect();
+        var rLeft = robotRect.left - layoutRect.left;
+        var rTop = robotRect.top - layoutRect.top;
+        var rW = robotRect.width;
+        var rH = robotRect.height;
+
+        var anchors = [
+          { x: 0.30, y: 0.38 }, { x: 0.25, y: 0.50 }, { x: 0.32, y: 0.65 },
+          { x: 0.70, y: 0.38 }, { x: 0.75, y: 0.50 }, { x: 0.68, y: 0.65 }
+        ];
+
+        var paths = svg.querySelectorAll('path');
+        var circles = svg.querySelectorAll('circle');
+
+        if (paths.length !== cards.length) {
+          svg.innerHTML = '';
+          cards.forEach(function(card, i) {
+            var ns = 'http://www.w3.org/2000/svg';
+            var path = document.createElementNS(ns, 'path');
+            path.classList.add('is-drawn');
+            svg.appendChild(path);
+            var circle = document.createElementNS(ns, 'circle');
+            circle.setAttribute('r', '3');
+            circle.classList.add('is-drawn');
+            svg.appendChild(circle);
+          });
+          paths = svg.querySelectorAll('path');
+          circles = svg.querySelectorAll('circle');
+        }
+
+        cards.forEach(function(card, i) {
+          var cardRect = card.getBoundingClientRect();
+          var anchor = anchors[i] || anchors[0];
+          var isLeft = i < 3;
+
+          var cx = isLeft
+            ? (cardRect.right - layoutRect.left)
+            : (cardRect.left - layoutRect.left);
+          var cy = (cardRect.top - layoutRect.top) + cardRect.height / 2;
+
+          var rx = rLeft + rW * anchor.x;
+          var ry = rTop + rH * anchor.y;
+
+          var cpX = isLeft ? (cx + rx) / 2 + 20 : (cx + rx) / 2 - 20;
+
+          paths[i].setAttribute('d', 'M ' + cx + ' ' + cy + ' Q ' + cpX + ' ' + cy + ' ' + rx + ' ' + ry);
+          var len = paths[i].getTotalLength();
+          paths[i].style.strokeDasharray = len;
+          paths[i].style.setProperty('--line-length', len);
+
+          circles[i].setAttribute('cx', rx);
+          circles[i].setAttribute('cy', ry);
         });
-      })();
+      }
 
+      function exportPositions() {
+        var layoutRect = layout.getBoundingClientRect();
+        var lW = layoutRect.width;
+        var lH = layoutRect.height;
+        var result = {};
+
+        var robotEl = layout.querySelector('.cap__robot');
+        var rRect = robotEl.getBoundingClientRect();
+        result.robot = {
+          left: ((rRect.left - layoutRect.left) / lW * 100).toFixed(1) + '%',
+          top: ((rRect.top - layoutRect.top) / lH * 100).toFixed(1) + '%',
+          scale: robotScale
+        };
+
+        var cards = layout.querySelectorAll('.cap__card');
+        var cardNames = [
+          'card_asistencia_hogar', 'card_aprendizaje', 'card_interaccion_voz',
+          'card_monitoreo', 'card_automatizacion', 'card_hogar_inteligente'
+        ];
+        cards.forEach(function(card, i) {
+          var cRect = card.getBoundingClientRect();
+          result[cardNames[i] || 'card_' + i] = {
+            left: ((cRect.left - layoutRect.left) / lW * 100).toFixed(1) + '%',
+            top: ((cRect.top - layoutRect.top) / lH * 100).toFixed(1) + '%'
+          };
+        });
+
+        output.value = JSON.stringify(result, null, 2);
+        output.classList.add('is-visible');
+      }
+
+      saveBtn.addEventListener('click', exportPositions);
+      closeBtn.addEventListener('click', exitEditMode);
+
+      if (window.location.hash === '#edit' || window.location.pathname.endsWith('/edit')) {
+        var capSection = document.getElementById('capacidades');
+        capSection.scrollIntoView({ behavior: 'smooth' });
+        setTimeout(enterEditMode, 600);
+      }
+
+      scaleSlider.addEventListener('input', function() {
+        robotScale = parseFloat(this.value) / 100;
+        scaleVal.textContent = this.value;
+        var robotImg = layout.querySelector('.cap__robot img');
+        if (robotImg) {
+          robotImg.style.transform = 'scale(' + robotScale + ')';
+          robotImg.style.transformOrigin = 'center center';
+        }
+        updateLinesEditor();
+      });
     })();
   </script>
+
 </body>
 </html>
+
